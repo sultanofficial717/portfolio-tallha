@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Experience &amp; Event Gallery | Talha Rehman · AI &amp; ML Engineer</title>
-  <meta name="description" content="Visual gallery, events, research lab milestones, and community leadership journey of Talha Rehman — Research-minded AI & ML Engineer.">
+  <title>Experience &amp; Event Gallery | Talha Rehman · Data &amp; AI Engineer</title>
+  <meta name="description" content="Visual gallery, events, research lab milestones, and community leadership journey of Talha Rehman — Data & AI Engineer.">
   <meta name="author" content="Talha Rehman">
   <meta name="theme-color" content="#212121">
 
@@ -1316,8 +1316,8 @@
     <section class="gallery-section">
       <div class="container">
         <h2 class="sr-only">Milestone Gallery Collection</h2>
-        <div class="gallery-grid" id="galleryGrid">
-          <!-- Dynamically Injected Photo Stacks -->
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite">
+          <div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: hsl(var(--muted-foreground));">Loading experience gallery…</div>
         </div>
       </div>
     </section>
@@ -1374,25 +1374,25 @@
       <a href="mailto:freelanceai.tr@gmail.com" class="footer-email-link">freelanceai.tr@gmail.com</a>
 
       <div class="footer-social-row">
-        <a href="https://github.com/sultanofficial717" target="_blank" class="footer-pill">
+        <a href="https://github.com/sultanofficial717" target="_blank" rel="noopener noreferrer" class="footer-pill">
           <span>GitHub</span>
         </a>
-        <a href="https://www.linkedin.com/in/talha-rehman-aiengineer/" target="_blank" class="footer-pill">
+        <a href="https://www.linkedin.com/in/talha-r-ai-innovator" target="_blank" rel="noopener noreferrer" class="footer-pill">
           <span>LinkedIn</span>
         </a>
-        <a href="https://www.hackerrank.com/profile/talharehman717" target="_blank" class="footer-pill">
+        <a href="https://www.hackerrank.com/profile/talharehman717" target="_blank" rel="noopener noreferrer" class="footer-pill">
           <span>HackerRank</span>
         </a>
-        <a href="https://www.credly.com/users/talha-rehman.aa1b925e/badges/credly" target="_blank" class="footer-pill">
+        <a href="https://www.credly.com/users/talha-rehman.aa1b925e/badges/credly" target="_blank" rel="noopener noreferrer" class="footer-pill">
           <span>Credly Badges</span>
         </a>
-        <a href="https://www.hattechnologies.tech" target="_blank" class="footer-pill">
+        <a href="https://www.hattechnologies.tech" target="_blank" rel="noopener noreferrer" class="footer-pill">
           <span>HAT Technologies</span>
         </a>
       </div>
 
       <p style="font-size: 13px; color: #777777;">
-        Tailored for <strong>Talha Rehman</strong> · AI &amp; ML Engineer · <a href="index.html" style="color: hsl(var(--primary)); text-decoration: none;">Return to Home Portfolio</a>
+        Tailored for <strong>Talha Rehman</strong> · Data &amp; AI Engineer · <a href="index.html" style="color: hsl(var(--primary)); text-decoration: none;">Return to Home Portfolio</a>
       </p>
     </div>
   </footer>
@@ -1560,53 +1560,67 @@
 
     const galleryGrid = document.getElementById('galleryGrid');
 
-    async function fetchGalleryEvents() {
-      // 1. Try local storage first if modified
-      const cached = localStorage.getItem('talha_gallery_data');
-      if (cached) {
-        try {
-          galleryEvents = JSON.parse(cached);
-          renderGalleryStacks();
-        } catch (e) {}
-      }
-
-      // 2. Fetch from backend / json seed (busting browser cache)
-      try {
-        const res = await fetch('/api/gallery?t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            galleryEvents = data;
-            try {
-              localStorage.setItem('talha_gallery_data', JSON.stringify(data));
-            } catch (e) {}
-            renderGalleryStacks();
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn('Backend gallery fetch error:', err);
-      }
-
-      // 3. Fallback to data/gallery-data.json
-      if (galleryEvents.length === 0) {
-        try {
-          const resSeed = await fetch('data/gallery-data.json?t=' + Date.now());
-          if (resSeed.ok) {
-            galleryEvents = await resSeed.json();
-            try {
-              localStorage.setItem('talha_gallery_data', JSON.stringify(galleryEvents));
-            } catch (e) {}
-            renderGalleryStacks();
-          }
-        } catch (err2) {}
-      }
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // Auto re-fetch on window focus or storage change from admin panel
-    window.addEventListener('focus', () => fetchGalleryEvents());
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'talha_gallery_data') {
+    function isSafeUrl(url) {
+      if (typeof url !== 'string' || !url.trim()) return false;
+      if (/^(javascript|data|vbscript|file):/i.test(url.trim())) return false;
+      return /^https?:\/\//i.test(url) || /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(url) || /^[a-z0-9._~/-]+(#[a-z0-9._~-]*)?$/i.test(url);
+    }
+
+    // ImageKit delivery optimisation for uploaded photos (no-op for local files).
+    function optimizedImg(url, width) {
+      if (typeof url === 'string' && url.indexOf('ik.imagekit.io') !== -1 && url.indexOf('tr=') === -1) {
+        return url + (url.indexOf('?') === -1 ? '?' : '&') + 'tr=w-' + width + ',q-80,f-auto';
+      }
+      return url;
+    }
+
+    function safeImages(ev) {
+      const images = (ev.images && ev.images.length > 0) ? ev.images.filter(isSafeUrl) : [];
+      return images.length > 0 ? images : ['img/gallery/tech-fusion-event.svg'];
+    }
+
+    let galleryLoadFailed = false;
+
+    async function fetchGalleryEvents() {
+      // Server is the source of truth (ImageKit-backed when configured,
+      // bundled seed otherwise). Browser localStorage is intentionally
+      // NOT used: it previously served stale, per-browser gallery copies.
+      try {
+        const res = await fetch('/api/gallery?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const events = Array.isArray(data) ? data : data.events;
+        if (!Array.isArray(events)) throw new Error('Unexpected gallery response');
+        galleryEvents = events;
+        galleryLoadFailed = false;
+        renderGalleryStacks();
+        return;
+      } catch (err) {
+        console.warn('Gallery API fetch failed, trying seed file:', err);
+      }
+      try {
+        const resSeed = await fetch('data/gallery-data.json?t=' + Date.now());
+        if (!resSeed.ok) throw new Error('HTTP ' + resSeed.status);
+        galleryEvents = await resSeed.json();
+        galleryLoadFailed = false;
+      } catch (err2) {
+        galleryEvents = [];
+        galleryLoadFailed = true;
+      }
+      renderGalleryStacks();
+    }
+
+    // Refresh when returning to the tab (e.g. after editing in admin).
+    let lastGalleryFetch = 0;
+    window.addEventListener('focus', () => {
+      if (Date.now() - lastGalleryFetch > 15000) {
+        lastGalleryFetch = Date.now();
         fetchGalleryEvents();
       }
     });
@@ -1643,11 +1657,11 @@
         : galleryEvents.filter(ev => ev.category === activeFilter);
 
       if (filtered.length === 0) {
-        galleryGrid.innerHTML = `
-          <div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: hsl(var(--muted-foreground));">
-            No milestones found in this category.
-          </div>
-        `;
+        galleryGrid.innerHTML = galleryLoadFailed
+          ? '<div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: hsl(var(--muted-foreground));">The gallery could not be loaded. <button type="button" id="galleryRetryBtn" class="btn-custom btn-outline" style="margin-left: 10px; height: 38px; padding: 0 16px; font-size: 13px;">Retry</button></div>'
+          : '<div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: hsl(var(--muted-foreground));">No milestones found in this category.</div>';
+        const retryBtn = document.getElementById('galleryRetryBtn');
+        if (retryBtn) retryBtn.addEventListener('click', fetchGalleryEvents);
         return;
       }
 
@@ -1657,8 +1671,8 @@
         card.setAttribute('data-category', ev.category);
         card.setAttribute('data-id', ev.id);
 
-        const images = (ev.images && ev.images.length > 0) ? ev.images : ['img/gallery/tech-fusion-event.svg'];
-        const coverImg = images[0];
+        const images = safeImages(ev);
+        const coverImg = optimizedImg(images[0], 900);
         const count = images.length;
 
         const hasMultiStack = count > 1;
@@ -1669,19 +1683,19 @@
           
           <div class="card-front">
             <div class="card-media-wrap">
-              <img src="${coverImg}" alt="${ev.title}" loading="lazy" onerror="this.src='img/gallery/tech-fusion-event.svg'">
-              <span class="card-overlay-badge badge-${ev.category}">${formatCategoryName(ev.category)}</span>
-              <span class="card-year-badge">${ev.year || '2026'}</span>
+              <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(ev.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/gallery/tech-fusion-event.svg'">
+              <span class="card-overlay-badge badge-${escapeHtml(ev.category)}">${escapeHtml(formatCategoryName(ev.category))}</span>
+              <span class="card-year-badge">${escapeHtml(ev.year || '')}</span>
               <span class="card-stack-count-badge">📷 ${count} ${count === 1 ? 'Photo' : 'Photos Stack'}</span>
             </div>
 
             <div class="card-body">
               <div>
-                <p class="card-role">${ev.role || 'Contributor'}</p>
-                <h3 class="card-title">${ev.title}</h3>
-                <p class="card-desc">${ev.desc || ''}</p>
+                <p class="card-role">${escapeHtml(ev.role || 'Contributor')}</p>
+                <h3 class="card-title">${escapeHtml(ev.title)}</h3>
+                <p class="card-desc">${escapeHtml(ev.desc || '')}</p>
                 <div class="card-tags-row">
-                  ${(ev.tags || []).map(t => `<span class="tech-chip">${t}</span>`).join('')}
+                  ${(ev.tags || []).map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join('')}
                 </div>
               </div>
 
@@ -1735,12 +1749,12 @@
       currentPhotoIndex = 0;
 
       modalTag.textContent = formatCategoryName(eventData.category);
-      modalYear.textContent = eventData.year || '2026';
+      modalYear.textContent = eventData.year || '';
       modalTitle.textContent = eventData.title;
       modalSubtitle.textContent = eventData.subtitle || '';
       modalDesc.textContent = eventData.desc || '';
 
-      const images = (eventData.images && eventData.images.length > 0) ? eventData.images : ['img/gallery/tech-fusion-event.svg'];
+      const images = safeImages(eventData);
 
       // Render Thumbnails Strip
       modalThumbsStrip.innerHTML = '';
@@ -1748,7 +1762,7 @@
         const thumb = document.createElement('button');
         thumb.className = `modal-thumb-btn ${idx === 0 ? 'is-active' : ''}`;
         thumb.setAttribute('aria-label', `Thumbnail ${idx + 1} of ${images.length}`);
-        thumb.innerHTML = `<img src="${imgSrc}" alt="Thumbnail ${idx + 1}" onerror="this.src='img/gallery/tech-fusion-event.svg'">`;
+        thumb.innerHTML = `<img src="${escapeHtml(optimizedImg(imgSrc, 300))}" alt="Thumbnail ${idx + 1}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/gallery/tech-fusion-event.svg'">`;
         thumb.addEventListener('click', () => {
           setActivePhoto(idx);
         });
@@ -1770,8 +1784,8 @@
       ];
       modalFacts.innerHTML = facts.map(f => `
         <div class="fact-box">
-          <h4>${f.title}</h4>
-          <p>${f.value}</p>
+          <h4>${escapeHtml(f.title)}</h4>
+          <p>${escapeHtml(f.value)}</p>
         </div>
       `).join('');
 
@@ -1779,10 +1793,10 @@
       const actions = eventData.actions || [
         { label: 'Back to Home Portfolio', url: 'index.html#community', primary: true }
       ];
-      modalActions.innerHTML = actions.map(a => `
-        <a href="${a.url}" target="${a.url.startsWith('http') ? '_blank' : '_self'}" class="btn-custom ${a.primary ? 'btn-primary' : 'btn-outline'}" style="height: 44px; padding: 0 22px; font-size: 13px;">
+      modalActions.innerHTML = actions.filter(a => isSafeUrl(a.url)).map(a => `
+        <a href="${escapeHtml(a.url)}" ${a.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn-custom ${a.primary ? 'btn-primary' : 'btn-outline'}" style="height: 44px; padding: 0 22px; font-size: 13px;">
           <span class="btn-bubble"></span>
-          ${a.label}
+          ${escapeHtml(a.label)}
         </a>
       `).join('');
 
@@ -1792,14 +1806,14 @@
 
     function setActivePhoto(idx) {
       if (!currentModalEvent) return;
-      const images = (currentModalEvent.images && currentModalEvent.images.length > 0) ? currentModalEvent.images : ['img/gallery/tech-fusion-event.svg'];
+      const images = safeImages(currentModalEvent);
       
       currentPhotoIndex = (idx + images.length) % images.length;
 
       // Crossfade active image
       modalActiveImg.style.opacity = '0';
       setTimeout(() => {
-        modalActiveImg.src = images[currentPhotoIndex];
+        modalActiveImg.src = optimizedImg(images[currentPhotoIndex], 1600);
         modalActiveImg.style.opacity = '1';
       }, 150);
 
@@ -1881,7 +1895,7 @@
         id: "events-gallery",
         phrases: ["events", "tech fusion", "hackathon", "aiseekho", "the two ai", "what events have you organized"],
         keywords: ["events", "tech fusion", "aiseekho", "hackathon", "the two ai", "gallery", "gdg"],
-        answer: "I am the Founder of Tech Fusion and organized Tech Fusion 2026 ('AI Without The Humans') in collaboration with GDG Islamabad leading 50+ volunteers. I was shortlisted for Round 2 at the AISeekho Builders Day Hackathon at NIC Islamabad and organized 'The Two AI' interdisciplinary panel at Bahria University."
+        answer: "I am the Founder of Tech Fusion and ran TechFusion in 2025 and 2026 with 500+ participants in collaboration with GDG Islamabad, leading 50+ volunteers. I was shortlisted for Round 2 at the AISeekho Builders Day Hackathon at NIC Islamabad and organized 'The Two AI' interdisciplinary panel at Bahria University."
       },
       {
         id: "credly-badges",
@@ -1899,7 +1913,7 @@
         id: "contact-info",
         phrases: ["contact", "email", "hire you", "reach out"],
         keywords: ["contact", "email", "hire", "freelance"],
-        answer: "You can reach me directly via email at freelanceai.tr@gmail.com, on LinkedIn at linkedin.com/in/talha-rehman-aiengineer, or check out my repositories at github.com/sultanofficial717."
+        answer: "You can reach me directly via email at freelanceai.tr@gmail.com, on LinkedIn at linkedin.com/in/talha-r-ai-innovator, or check out my repositories at github.com/sultanofficial717."
       }
     ];
 
@@ -1910,7 +1924,7 @@
           return item.answer;
         }
       }
-      return "I'm Talha Rehman, AI & ML Engineer. You can explore my experience gallery photo stacks or reach out directly at freelanceai.tr@gmail.com.";
+      return "I'm Talha Rehman, a data and AI engineer. You can explore my experience gallery photo stacks or reach out directly at freelanceai.tr@gmail.com.";
     }
 
     function speakFallback(text) {

@@ -1,13 +1,14 @@
 {
   "name": "talharehman-portfolio",
   "version": "1.0.0",
-  "description": "Talha Rehman — AI & ML Engineer Portfolio with Personal AI Agent",
+  "description": "Talha Rehman \u2014 Data & AI Engineer portfolio (static site + Vercel serverless gallery API)",
   "main": "server.js",
   "scripts": {
-    "build": "echo 'Static build ready'",
+    "build": "node scripts/build.mjs",
     "start": "node server.js",
     "serve": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "author": "Talha Rehman",
   "license": "MIT",
@@ -16,5 +17,8 @@
     "motion": "^13.1.0",
     "postcss": "^8.5.26",
     "tailwindcss": "^4.3.3"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

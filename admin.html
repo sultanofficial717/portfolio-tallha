@@ -189,18 +189,6 @@
       margin-bottom: 24px;
     }
 
-    .demo-hint-box {
-      background: rgba(0, 240, 80, 0.08);
-      border: 1px solid rgba(0, 240, 80, 0.25);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 20px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--primary);
-      text-align: left;
-    }
-
     .form-group {
       margin-bottom: 18px;
       text-align: left;
@@ -500,6 +488,16 @@
       gap: 8px;
     }
 
+    /* Upload status */
+    .upload-status-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      background: #111; border: 1px solid var(--surface-border); border-radius: 8px;
+      padding: 8px 12px; margin-top: 8px; font-family: var(--font-mono); font-size: 12px;
+    }
+    .upload-status-name { color: #fff; word-break: break-all; }
+    .upload-progress-wrap { flex-basis: 100%; height: 6px; background: #222; border-radius: 3px; overflow: hidden; }
+    .upload-progress-bar { height: 100%; background: var(--primary); transition: width 0.2s ease; }
+
     /* Toast Notification */
     #adminToast {
       position: fixed;
@@ -535,24 +533,17 @@
       <h2 class="auth-title">ADMIN PORTAL</h2>
       <p class="auth-desc">Manage experience gallery events, upload picture stacks, and update portfolio milestones.</p>
 
-      <div class="demo-hint-box">
-        <strong>DEMO CREDENTIALS:</strong><br>
-        Username: <code style="color:#fff;">admin</code><br>
-        Password: <code style="color:#fff;">admin123</code>
-      </div>
+      <div id="loginError" role="alert" style="display:none; background: rgba(255,51,102,0.12); border: 1px solid rgba(255,51,102,0.45); color: #ff8fab; border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; font-size: 13px; text-align: left;"></div>
 
       <form id="loginForm">
         <div class="form-group">
-          <label class="form-label" for="username">Username</label>
-          <input class="form-input" type="text" id="username" value="admin" required autocomplete="username">
+          <label class="form-label" for="password">Admin Password</label>
+          <input class="form-input" type="password" id="password" required autocomplete="current-password" placeholder="Server admin password">
         </div>
-        <div class="form-group">
-          <label class="form-label" for="password">Password</label>
-          <input class="form-input" type="password" id="password" value="admin123" required autocomplete="current-password">
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; height: 44px; font-size: 14px;">
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; height: 44px; font-size: 14px;">
           LOG IN TO DASHBOARD ➔
         </button>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px;">Password is verified on the server (ADMIN_PASSWORD environment variable). It is kept only in this browser tab session.</p>
       </form>
     </div>
   </div>
@@ -565,7 +556,7 @@
     </a>
 
     <div class="admin-header-actions">
-      <a href="gallery.html" class="btn btn-outline" target="_blank">
+      <a href="gallery.html" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
         <span>VIEW LIVE GALLERY ↗</span>
       </a>
       <a href="index.html" class="btn btn-outline">
@@ -604,6 +595,8 @@
           </button>
         </div>
       </div>
+
+      <div id="configBanner" role="alert" style="display:none; background: rgba(255,170,0,0.10); border: 1px solid rgba(255,170,0,0.45); color: #ffcf7d; border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 1.5;"></div>
 
       <!-- Dashboard Grid -->
       <div class="dashboard-grid">
@@ -659,7 +652,7 @@
 
             <div class="form-group">
               <label class="form-label" for="eventTags">Tags / Highlights (Comma separated)</label>
-              <input class="form-input" type="text" id="eventTags" placeholder="50+ Volunteers, 350+ Attendees, GDG Islamabad, Sponsors">
+              <input class="form-input" type="text" id="eventTags" placeholder="50+ Volunteers, 500+ Attendees, GDG Islamabad, Sponsors">
             </div>
 
             <!-- Picture Stack Manager -->
@@ -670,7 +663,7 @@
                 <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">
                   📁 Drag &amp; drop event photos here, or click to upload from computer
                 </p>
-                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif" style="display: none;">
                 <button type="button" class="btn btn-outline" id="browseFilesBtn" style="font-size: 12px; padding: 6px 14px;">
                   BROWSE PICTURE FILES
                 </button>
@@ -682,6 +675,8 @@
                   </button>
                 </div>
               </div>
+
+              <div id="uploadStatusList" aria-live="polite"></div>
 
               <!-- Photo Preview Grid -->
               <div class="photo-preview-grid" id="photoPreviewGrid">
@@ -716,11 +711,16 @@
   <script>
     // State
     let currentGalleryData = [];
-    let activePhotos = [];
+    let activePhotos = []; // array of image URL strings (already uploaded / existing)
+    let uploadQueue = [];  // { id, name, status, progress, error, previewUrl }
+    let imagekitConfigured = null; // null = unknown, true/false from server
 
     // Elements
     const authOverlay = document.getElementById('authOverlay');
     const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+    const configBanner = document.getElementById('configBanner');
     const logoutBtn = document.getElementById('logoutBtn');
     const eventForm = document.getElementById('eventForm');
     const editEventId = document.getElementById('editEventId');
@@ -737,6 +737,7 @@
     const imgUrlInput = document.getElementById('imgUrlInput');
     const addUrlBtn = document.getElementById('addUrlBtn');
     const photoPreviewGrid = document.getElementById('photoPreviewGrid');
+    const uploadStatusList = document.getElementById('uploadStatusList');
     const eventsListContainer = document.getElementById('eventsListContainer');
     const statEventsCount = document.getElementById('statEventsCount');
     const statPhotosCount = document.getElementById('statPhotosCount');
@@ -744,329 +745,469 @@
     const formHeaderTitle = document.getElementById('formHeaderTitle');
     const resetFormBtn = document.getElementById('resetFormBtn');
     const resetSeedBtn = document.getElementById('resetSeedBtn');
+    const saveEventBtn = document.getElementById('saveEventBtn');
     const adminToast = document.getElementById('adminToast');
 
-    function showToast(msg) {
-      adminToast.textContent = msg;
-      adminToast.classList.add('is-shown');
-      setTimeout(() => adminToast.classList.remove('is-shown'), 3500);
+    const MAX_FILE_BYTES = 20 * 1024 * 1024; // ImageKit free-plan safe ceiling
+    const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // Auth
-    function checkAuth() {
-      const isAuth = sessionStorage.getItem('admin_auth') === 'true';
-      if (isAuth) {
+    function isSafeImageUrl(url) {
+      if (typeof url !== 'string' || !url.trim()) return false;
+      if (/^(javascript|data|vbscript|file):/i.test(url.trim())) return false;
+      return /^https?:\/\//i.test(url) || /^[a-z0-9._~/-]+$/i.test(url);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError) {
+      adminToast.textContent = msg;
+      adminToast.style.borderColor = isError ? 'var(--danger)' : 'var(--primary)';
+      adminToast.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => adminToast.classList.remove('is-shown'), isError ? 7000 : 3500);
+    }
+
+    function adminPassword() {
+      return sessionStorage.getItem('admin_password') || '';
+    }
+
+    function authHeaders(extra) {
+      return Object.assign({ 'x-admin-password': adminPassword() }, extra || {});
+    }
+
+    function showConfigBanner(missing) {
+      if (imagekitConfigured) { configBanner.style.display = 'none'; return; }
+      configBanner.style.display = 'block';
+      configBanner.textContent = '⚠ ImageKit is not configured yet' +
+        (missing && missing.length ? ' (missing: ' + missing.join(', ') + ')' : '') +
+        '. Photo uploads and gallery saves will fail until the environment variables are set in Vercel and the site is redeployed. The public gallery still shows the bundled seed data.';
+    }
+
+    async function apiJson(path, options) {
+      const res = await fetch(path, options);
+      let data = null;
+      try { data = await res.json(); } catch (e) { /* non-JSON response */ }
+      if (!res.ok) {
+        const message = (data && data.error) || ('Request failed (HTTP ' + res.status + ').');
+        const err = new Error(message);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    // ---- Auth (server-verified; no credentials in this page) ----
+    async function verifyPassword(password) {
+      return apiJson('/api/admin-verify', {
+        method: 'POST',
+        headers: { 'x-admin-password': password },
+      });
+    }
+
+    async function checkAuth() {
+      const saved = adminPassword();
+      if (!saved) { authOverlay.style.display = 'flex'; return; }
+      try {
+        const result = await verifyPassword(saved);
+        imagekitConfigured = Boolean(result.configured);
+        showConfigBanner(result.missing);
         authOverlay.style.display = 'none';
-      } else {
+        loadGalleryData();
+      } catch (err) {
+        sessionStorage.removeItem('admin_password');
         authOverlay.style.display = 'flex';
+        if (err.status === 503) {
+          loginError.textContent = err.message;
+          loginError.style.display = 'block';
+        }
       }
     }
 
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const u = document.getElementById('username').value.trim();
-      const p = document.getElementById('password').value.trim();
-      if ((u === 'admin' || u === 'talha') && (p === 'admin123' || p === 'talha2026')) {
-        sessionStorage.setItem('admin_auth', 'true');
-        checkAuth();
+      const password = document.getElementById('password').value;
+      loginError.style.display = 'none';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'VERIFYING…';
+      try {
+        const result = await verifyPassword(password);
+        sessionStorage.setItem('admin_password', password);
+        imagekitConfigured = Boolean(result.configured);
+        showConfigBanner(result.missing);
+        authOverlay.style.display = 'none';
         showToast('Logged in successfully!');
-      } else {
-        alert('Invalid credentials. Use admin / admin123');
+        loadGalleryData();
+      } catch (err) {
+        loginError.textContent = err.message || 'Login failed.';
+        loginError.style.display = 'block';
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'LOG IN TO DASHBOARD ➔';
       }
     });
 
     logoutBtn.addEventListener('click', () => {
-      sessionStorage.removeItem('admin_auth');
-      checkAuth();
+      sessionStorage.removeItem('admin_password');
+      authOverlay.style.display = 'flex';
+      showToast('Logged out.');
     });
 
-    // Load Data
+    // ---- Load / save gallery data ----
     async function loadGalleryData() {
       try {
-        const res = await fetch('/api/gallery?t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            currentGalleryData = data;
-            try {
-              localStorage.setItem('talha_gallery_data', JSON.stringify(data));
-            } catch (e) {}
-            renderDashboard();
-            return;
-          }
+        const data = await apiJson('/api/gallery?t=' + Date.now(), { cache: 'no-store' });
+        currentGalleryData = Array.isArray(data.events) ? data.events : [];
+        if (typeof data.configured === 'boolean') {
+          imagekitConfigured = data.configured;
+          showConfigBanner(data.missing);
         }
       } catch (err) {
-        console.warn('Could not fetch from server API:', err);
-      }
-
-      // Fallback LocalStorage
-      const local = localStorage.getItem('talha_gallery_data');
-      if (local) {
+        // Last-resort seed fallback so the dashboard is never blank.
         try {
-          currentGalleryData = JSON.parse(local);
-        } catch (e) {
-          currentGalleryData = [];
-        }
+          const res = await fetch('data/gallery-data.json?t=' + Date.now());
+          currentGalleryData = res.ok ? await res.json() : [];
+        } catch (e) { currentGalleryData = []; }
+        showToast('Could not load gallery from server: ' + err.message, true);
       }
       renderDashboard();
     }
 
-    // Save Data
-    async function saveGalleryData(notify = true) {
+    // Returns true only when the server confirms the save.
+    async function saveGalleryData() {
       try {
-        localStorage.setItem('talha_gallery_data', JSON.stringify(currentGalleryData));
-      } catch (e) {
-        console.warn('LocalStorage quota or storage disabled:', e);
-      }
-
-      try {
-        const res = await fetch('/api/gallery', {
+        const result = await apiJson('/api/gallery', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(currentGalleryData)
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(currentGalleryData),
         });
-
-        if (res.ok) {
-          const result = await res.json();
-          if (result.data) {
-            currentGalleryData = result.data;
-            try {
-              localStorage.setItem('talha_gallery_data', JSON.stringify(currentGalleryData));
-            } catch (e) {}
-          }
-        }
+        showToast('Gallery saved (' + result.count + ' events) and live for all visitors.');
+        renderDashboard();
+        return true;
       } catch (err) {
-        console.warn('Backend server sync error:', err);
+        if (err.status === 401) {
+          sessionStorage.removeItem('admin_password');
+          authOverlay.style.display = 'flex';
+        }
+        showToast('Save FAILED — nothing was published. ' + err.message, true);
+        renderDashboard();
+        return false;
       }
-
-      renderDashboard();
-      if (notify) showToast('Gallery updated & synced successfully!');
     }
 
-    // Render Photo Stack Previews
+    // ---- Photo previews ----
     function renderPhotoPreviews() {
       photoPreviewGrid.innerHTML = '';
       if (activePhotos.length === 0) {
-        photoPreviewGrid.innerHTML = `
-          <div style="grid-column: 1/-1; text-align: center; color: var(--muted); font-size: 12px; padding: 12px 0;">
-            No photos added yet. Upload files or paste URL above.
-          </div>
-        `;
+        photoPreviewGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--muted); font-size: 12px; padding: 12px 0;">No photos added yet. Upload files or paste URL above.</div>';
         return;
       }
-
       activePhotos.forEach((src, idx) => {
         const item = document.createElement('div');
         item.className = 'photo-preview-item';
-        item.innerHTML = `
-          <img src="${src}" alt="Photo ${idx + 1}" onerror="this.src='img/gallery/tech-fusion-event.svg'">
-          <div class="photo-actions-overlay">
-            <div style="display: flex; gap: 3px;">
-              ${idx > 0 ? `<button type="button" class="photo-btn move-up-btn" data-idx="${idx}" title="Make Cover">★</button>` : ''}
-              ${idx > 0 ? `<button type="button" class="photo-btn move-left-btn" data-idx="${idx}" title="Move Left">◀</button>` : ''}
-              ${idx < activePhotos.length - 1 ? `<button type="button" class="photo-btn move-right-btn" data-idx="${idx}" title="Move Right">▶</button>` : ''}
-            </div>
-            <button type="button" class="remove-img-btn" data-idx="${idx}" title="Remove photo">✕</button>
-          </div>
-          ${idx === 0 ? '<span class="cover-badge">★ COVER</span>' : ''}
-        `;
-        photoPreviewGrid.appendChild(item);
-      });
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Photo ' + (idx + 1);
+        img.loading = 'lazy';
+        img.onerror = () => { img.src = 'img/gallery/tech-fusion-event.svg'; };
+        item.appendChild(img);
 
-      // Bind Preview Item Actions
-      photoPreviewGrid.querySelectorAll('.remove-img-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-idx'));
+        const overlay = document.createElement('div');
+        overlay.className = 'photo-actions-overlay';
+        const left = document.createElement('div');
+        left.style.display = 'flex';
+        left.style.gap = '3px';
+        const mkBtn = (label, title, fn) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'photo-btn'; b.textContent = label; b.title = title;
+          b.addEventListener('click', fn);
+          return b;
+        };
+        if (idx > 0) {
+          left.appendChild(mkBtn('★', 'Make Cover', () => {
+            const [moved] = activePhotos.splice(idx, 1);
+            activePhotos.unshift(moved);
+            renderPhotoPreviews();
+          }));
+          left.appendChild(mkBtn('◀', 'Move Left', () => {
+            [activePhotos[idx - 1], activePhotos[idx]] = [activePhotos[idx], activePhotos[idx - 1]];
+            renderPhotoPreviews();
+          }));
+        }
+        if (idx < activePhotos.length - 1) {
+          left.appendChild(mkBtn('▶', 'Move Right', () => {
+            [activePhotos[idx + 1], activePhotos[idx]] = [activePhotos[idx], activePhotos[idx + 1]];
+            renderPhotoPreviews();
+          }));
+        }
+        overlay.appendChild(left);
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-img-btn';
+        removeBtn.textContent = '✕';
+        removeBtn.title = 'Remove photo';
+        removeBtn.addEventListener('click', () => {
           activePhotos.splice(idx, 1);
           renderPhotoPreviews();
         });
-      });
+        overlay.appendChild(removeBtn);
+        item.appendChild(overlay);
 
-      photoPreviewGrid.querySelectorAll('.move-up-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-idx'));
-          const [item] = activePhotos.splice(idx, 1);
-          activePhotos.unshift(item);
-          renderPhotoPreviews();
-        });
-      });
-
-      photoPreviewGrid.querySelectorAll('.move-left-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-idx'));
-          if (idx > 0) {
-            const temp = activePhotos[idx];
-            activePhotos[idx] = activePhotos[idx - 1];
-            activePhotos[idx - 1] = temp;
-            renderPhotoPreviews();
-          }
-        });
-      });
-
-      photoPreviewGrid.querySelectorAll('.move-right-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-idx'));
-          if (idx < activePhotos.length - 1) {
-            const temp = activePhotos[idx];
-            activePhotos[idx] = activePhotos[idx + 1];
-            activePhotos[idx + 1] = temp;
-            renderPhotoPreviews();
-          }
-        });
+        if (idx === 0) {
+          const badge = document.createElement('span');
+          badge.className = 'cover-badge';
+          badge.textContent = '★ COVER';
+          item.appendChild(badge);
+        }
+        photoPreviewGrid.appendChild(item);
       });
     }
 
-    // Direct Image Upload Helper
-    async function uploadSingleImage(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-          const base64 = event.target.result;
-          try {
-            const res = await fetch('/api/upload', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ image: base64, name: file.name })
-            });
-            if (res.ok) {
-              const data = await res.json();
-              if (data.url) {
-                resolve(data.url);
-                return;
-              }
-            }
-          } catch (e) {
-            console.warn('Direct upload failed, using data URL fallback:', e);
-          }
-          resolve(base64);
-        };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
+    function renderUploadStatus() {
+      uploadStatusList.innerHTML = '';
+      uploadQueue.forEach(entry => {
+        const row = document.createElement('div');
+        row.className = 'upload-status-row';
+        const label = document.createElement('span');
+        label.className = 'upload-status-name';
+        label.textContent = entry.name;
+        const state = document.createElement('span');
+        state.className = 'upload-status-state';
+        if (entry.status === 'uploading') state.textContent = 'Uploading ' + entry.progress + '%';
+        else if (entry.status === 'compressing') state.textContent = 'Compressing…';
+        else if (entry.status === 'done') state.textContent = '✓ Uploaded';
+        else if (entry.status === 'error') state.textContent = '✕ ' + entry.error;
+        else state.textContent = 'Queued';
+        state.style.color = entry.status === 'error' ? '#ff4d79' : (entry.status === 'done' ? 'var(--primary)' : 'var(--muted)');
+        row.appendChild(label);
+        row.appendChild(state);
+        if (entry.status === 'uploading' || entry.status === 'compressing') {
+          const barWrap = document.createElement('div');
+          barWrap.className = 'upload-progress-wrap';
+          const bar = document.createElement('div');
+          bar.className = 'upload-progress-bar';
+          bar.style.width = (entry.status === 'compressing' ? 15 : entry.progress) + '%';
+          barWrap.appendChild(bar);
+          row.appendChild(barWrap);
+        }
+        uploadStatusList.appendChild(row);
       });
+    }
+
+    // ---- Image compression (photos only; GIF/PNG-small pass through) ----
+    async function prepareFile(file) {
+      const isPhoto = file.type === 'image/jpeg' || file.type === 'image/webp' || file.type === 'image/avif' ||
+        (file.type === 'image/png' && file.size > 3 * 1024 * 1024);
+      if (!isPhoto || typeof createImageBitmap !== 'function') return file;
+      try {
+        const bitmap = await createImageBitmap(file);
+        const maxDim = 1920;
+        const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+        if (scale === 1 && file.size < 1.5 * 1024 * 1024) { bitmap.close(); return file; }
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+        if (!blob || blob.size >= file.size) return file;
+        const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        return new File([blob], name, { type: 'image/jpeg' });
+      } catch (e) {
+        return file; // compression is best-effort; upload the original
+      }
+    }
+
+    function uploadToImageKit(file, auth, onProgress) {
+      return new Promise((resolve, reject) => {
+        const form = new FormData();
+        form.append('file', file);
+        form.append('fileName', file.name.replace(/[^a-zA-Z0-9.-]+/g, '_'));
+        form.append('publicKey', auth.publicKey);
+        form.append('signature', auth.signature);
+        form.append('expire', String(auth.expire));
+        form.append('token', auth.token);
+        form.append('folder', auth.folder);
+        form.append('useUniqueFileName', 'true');
+        form.append('tags', 'portfolio-gallery');
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', auth.uploadUrl || 'https://upload.imagekit.io/api/v1/files/upload');
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
+        };
+        xhr.onload = () => {
+          let data = null;
+          try { data = JSON.parse(xhr.responseText); } catch (e) { /* ignore */ }
+          if (xhr.status >= 200 && xhr.status < 300 && data && data.url) resolve(data.url);
+          else reject(new Error((data && data.message) || ('ImageKit upload failed (HTTP ' + xhr.status + ').')));
+        };
+        xhr.onerror = () => reject(new Error('Network error during upload. Check your connection and retry.'));
+        xhr.ontimeout = () => reject(new Error('Upload timed out. Retry with a smaller photo or better connection.'));
+        xhr.timeout = 120000;
+        xhr.send(form);
+      });
+    }
+
+    async function uploadOne(entry, file) {
+      entry.status = 'compressing';
+      renderUploadStatus();
+      const prepared = await prepareFile(file);
+      let lastError = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          // Fresh signature per attempt: ImageKit tokens are single-use.
+          const auth = await apiJson('/api/imagekit-auth', { method: 'POST', headers: authHeaders() });
+          entry.status = 'uploading';
+          entry.progress = 0;
+          renderUploadStatus();
+          const url = await uploadToImageKit(prepared, auth, (pct) => {
+            entry.progress = pct;
+            renderUploadStatus();
+          });
+          entry.status = 'done';
+          entry.progress = 100;
+          renderUploadStatus();
+          return url;
+        } catch (err) {
+          lastError = err;
+          if (err.status === 401 || err.status === 503) break; // retrying won't fix auth/config
+        }
+      }
+      entry.status = 'error';
+      entry.error = lastError ? lastError.message : 'Upload failed.';
+      renderUploadStatus();
+      return null;
     }
 
     async function handleIncomingFiles(files) {
-      if (!files || files.length === 0) return;
-      showToast(`Uploading ${files.length} photo(s)...`);
-      for (const file of files) {
-        if (!file.type.startsWith('image/')) continue;
-        const uploadedUrl = await uploadSingleImage(file);
-        if (uploadedUrl) {
-          activePhotos.push(uploadedUrl);
-          renderPhotoPreviews();
+      const list = Array.from(files || []);
+      if (list.length === 0) return;
+
+      const jobs = [];
+      for (const file of list) {
+        const entry = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), name: file.name, status: 'queued', progress: 0, error: '' };
+        uploadQueue.push(entry);
+        if (!ACCEPTED_TYPES.includes(file.type)) {
+          entry.status = 'error';
+          entry.error = 'Unsupported type (' + (file.type || 'unknown') + '). Use JPG, PNG, WebP, GIF or AVIF.';
+          continue;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          entry.status = 'error';
+          entry.error = 'Too large (' + (file.size / 1024 / 1024).toFixed(1) + ' MB). Max 20 MB per photo.';
+          continue;
+        }
+        jobs.push({ entry, file });
+      }
+      renderUploadStatus();
+      if (jobs.length === 0) return;
+
+      showToast('Uploading ' + jobs.length + ' photo(s) to ImageKit…');
+      // Bounded concurrency: 3 at a time, preserving selection order in the stack.
+      const results = new Array(jobs.length).fill(null);
+      let next = 0;
+      async function worker() {
+        while (next < jobs.length) {
+          const i = next++;
+          results[i] = await uploadOne(jobs[i].entry, jobs[i].file);
         }
       }
-      showToast('Photo stack updated!');
+      await Promise.all([worker(), worker(), worker()]);
+
+      const succeeded = results.filter(Boolean);
+      succeeded.forEach(url => activePhotos.push(url));
+      renderPhotoPreviews();
+      const failed = jobs.length - succeeded.length;
+      if (failed === 0) showToast(succeeded.length + ' photo(s) uploaded. Save the event to publish.');
+      else showToast(succeeded.length + ' uploaded, ' + failed + ' failed — see errors above. Failed photos were NOT added.', true);
     }
 
-    // Drag and Drop support
     ['dragenter', 'dragover'].forEach(name => {
       dropZone.addEventListener(name, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         dropZone.classList.add('dragover');
       });
     });
-
     ['dragleave', 'drop'].forEach(name => {
       dropZone.addEventListener(name, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         dropZone.classList.remove('dragover');
       });
     });
-
     dropZone.addEventListener('drop', (e) => {
       const files = e.dataTransfer ? Array.from(e.dataTransfer.files) : [];
       if (files.length > 0) handleIncomingFiles(files);
     });
-
-    // File Input Browse Handling
     browseFilesBtn.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files);
+      e.target.value = '';
       await handleIncomingFiles(files);
-      fileInput.value = '';
     });
 
     addUrlBtn.addEventListener('click', () => {
       const url = imgUrlInput.value.trim();
-      if (url) {
-        activePhotos.push(url);
-        imgUrlInput.value = '';
-        renderPhotoPreviews();
-        showToast('Image URL added!');
+      if (!url) return;
+      if (!isSafeImageUrl(url)) {
+        showToast('That URL is not allowed. Use an https:// image URL or a site-relative path.', true);
+        return;
       }
+      activePhotos.push(url);
+      imgUrlInput.value = '';
+      renderPhotoPreviews();
+      showToast('Image URL added!');
     });
 
-    // Render Events List in Dashboard
+    // ---- Dashboard list ----
     function renderDashboard() {
       statEventsCount.textContent = currentGalleryData.length;
       eventCountHeader.textContent = currentGalleryData.length;
-
       let totalPhotos = 0;
-      currentGalleryData.forEach(ev => {
-        totalPhotos += (ev.images ? ev.images.length : 1);
-      });
+      currentGalleryData.forEach(ev => { totalPhotos += (ev.images ? ev.images.length : 0); });
       statPhotosCount.textContent = totalPhotos;
 
       eventsListContainer.innerHTML = '';
-
       if (currentGalleryData.length === 0) {
-        eventsListContainer.innerHTML = `
-          <div style="text-align: center; color: var(--muted); padding: 40px 0;">
-            No events found. Add your first event on the left!
-          </div>
-        `;
+        eventsListContainer.innerHTML = '<div style="text-align: center; color: var(--muted); padding: 40px 0;">No events found. Add your first event on the left!</div>';
         return;
       }
 
-      currentGalleryData.forEach((ev, idx) => {
+      currentGalleryData.forEach((ev) => {
         const item = document.createElement('div');
         item.className = 'event-list-item';
-        
-        const coverImg = (ev.images && ev.images.length > 0) ? ev.images[0] : 'img/gallery/tech-fusion-event.svg';
-        const imgCount = (ev.images && ev.images.length > 0) ? ev.images.length : 1;
-
-        item.innerHTML = `
-          <div class="event-item-left">
-            <img src="${coverImg}" class="event-item-thumb" alt="${ev.title}" onerror="this.src='img/gallery/tech-fusion-event.svg'">
-            <div>
-              <h4 class="event-item-title">${ev.title}</h4>
-              <div class="event-item-meta">
-                <span>${ev.year || '2026'}</span>
-                <span>•</span>
-                <span style="text-transform: uppercase;">${ev.category || 'Event'}</span>
-                <span>•</span>
-                <span class="tag-count-badge">📷 ${imgCount} ${imgCount === 1 ? 'Photo' : 'Photos Stack'}</span>
-              </div>
-            </div>
-          </div>
-          <div class="event-item-actions">
-            <button type="button" class="btn btn-outline edit-btn" data-id="${ev.id || idx}" style="font-size: 11px; padding: 6px 12px;">EDIT</button>
-            <button type="button" class="btn btn-danger del-btn" data-id="${ev.id || idx}" style="font-size: 11px; padding: 6px 12px;">DELETE</button>
-          </div>
-        `;
+        const coverImg = (ev.images && ev.images.length > 0 && isSafeImageUrl(ev.images[0])) ? ev.images[0] : 'img/gallery/tech-fusion-event.svg';
+        const imgCount = ev.images ? ev.images.length : 0;
+        item.innerHTML =
+          '<div class="event-item-left">' +
+            '<img src="' + escapeHtml(coverImg) + '" class="event-item-thumb" alt="' + escapeHtml(ev.title) + '" loading="lazy" onerror="this.src=\'img/gallery/tech-fusion-event.svg\'">' +
+            '<div>' +
+              '<h4 class="event-item-title">' + escapeHtml(ev.title) + '</h4>' +
+              '<div class="event-item-meta">' +
+                '<span>' + escapeHtml(ev.year || '') + '</span><span>•</span>' +
+                '<span style="text-transform: uppercase;">' + escapeHtml(ev.category || 'Event') + '</span><span>•</span>' +
+                '<span class="tag-count-badge">📷 ' + imgCount + ' ' + (imgCount === 1 ? 'Photo' : 'Photos Stack') + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="event-item-actions">' +
+            '<button type="button" class="btn btn-outline edit-btn" style="font-size: 11px; padding: 6px 12px;">EDIT</button>' +
+            '<button type="button" class="btn btn-danger del-btn" style="font-size: 11px; padding: 6px 12px;">DELETE</button>' +
+          '</div>';
+        item.querySelector('.edit-btn').addEventListener('click', () => loadEventIntoForm(ev));
+        item.querySelector('.del-btn').addEventListener('click', async () => {
+          if (!confirm('Delete "' + ev.title + '" from the gallery? This publishes immediately.')) return;
+          const previous = currentGalleryData;
+          currentGalleryData = currentGalleryData.filter(e => String(e.id) !== String(ev.id));
+          const ok = await saveGalleryData();
+          if (!ok) { currentGalleryData = previous; renderDashboard(); }
+        });
         eventsListContainer.appendChild(item);
-      });
-
-      // Bind Edit & Delete
-      eventsListContainer.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-id');
-          const ev = currentGalleryData.find(e => (e.id === id || String(e.id) === String(id)));
-          if (ev) loadEventIntoForm(ev);
-        });
-      });
-
-      eventsListContainer.querySelectorAll('.del-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const id = btn.getAttribute('data-id');
-          if (confirm('Are you sure you want to delete this event?')) {
-            currentGalleryData = currentGalleryData.filter(e => String(e.id) !== String(id));
-            await saveGalleryData();
-          }
-        });
       });
     }
 
@@ -1080,9 +1221,10 @@
       eventDesc.value = ev.desc || '';
       eventTags.value = ev.tags ? ev.tags.join(', ') : '';
       activePhotos = ev.images ? [...ev.images] : [];
+      uploadQueue = [];
+      renderUploadStatus();
       renderPhotoPreviews();
-
-      formHeaderTitle.textContent = `EDITING: ${ev.title}`;
+      formHeaderTitle.textContent = 'EDITING: ' + ev.title;
       window.scrollTo({ top: eventForm.offsetTop - 100, behavior: 'smooth' });
     }
 
@@ -1090,21 +1232,22 @@
       editEventId.value = '';
       eventForm.reset();
       activePhotos = [];
+      uploadQueue = [];
+      renderUploadStatus();
       renderPhotoPreviews();
       formHeaderTitle.textContent = 'ADD NEW EVENT / MILESTONE';
     }
-
     resetFormBtn.addEventListener('click', resetForm);
 
-    // Save Event Form Submit
     eventForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-
+      if (uploadQueue.some(entry => entry.status === 'uploading' || entry.status === 'compressing' || entry.status === 'queued')) {
+        showToast('Wait for photo uploads to finish before saving.', true);
+        return;
+      }
       const id = editEventId.value || 'ev-' + Date.now();
       const tagsArray = eventTags.value.split(',').map(t => t.trim()).filter(Boolean);
-
-      const existingEvent = currentGalleryData.find(item => item.id === id || String(item.id) === String(id));
-
+      const existingEvent = currentGalleryData.find(item => String(item.id) === String(id));
       const newEvent = {
         ...(existingEvent || {}),
         id: id,
@@ -1126,36 +1269,38 @@
         ]
       };
 
-      const existingIndex = currentGalleryData.findIndex(item => item.id === id || String(item.id) === String(id));
-      if (existingIndex >= 0) {
-        currentGalleryData[existingIndex] = newEvent;
-      } else {
-        currentGalleryData.unshift(newEvent);
-      }
+      const previous = currentGalleryData;
+      const existingIndex = currentGalleryData.findIndex(item => String(item.id) === String(id));
+      currentGalleryData = previous.slice();
+      if (existingIndex >= 0) currentGalleryData[existingIndex] = newEvent;
+      else currentGalleryData.unshift(newEvent);
 
-      await saveGalleryData();
-      resetForm();
+      saveEventBtn.disabled = true;
+      saveEventBtn.textContent = 'SAVING…';
+      const ok = await saveGalleryData();
+      saveEventBtn.disabled = false;
+      saveEventBtn.textContent = '💾 SAVE EVENT TO GALLERY STACK';
+      if (ok) resetForm();
+      else { currentGalleryData = previous; renderDashboard(); }
     });
 
-    // Reset Seed
     resetSeedBtn.addEventListener('click', async () => {
-      if (confirm('Reset gallery data to the original verified milestone records?')) {
-        try {
-          const res = await fetch('data/gallery-data.json?t=' + Date.now());
-          if (res.ok) {
-            const seed = await res.json();
-            currentGalleryData = seed;
-            await saveGalleryData();
-            return;
-          }
-        } catch (e) {}
-        showToast('Restored defaults!');
+      if (!confirm('Reset gallery data to the bundled seed records? This publishes immediately and replaces current gallery entries.')) return;
+      try {
+        const res = await fetch('data/gallery-data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Seed file could not be loaded (HTTP ' + res.status + ').');
+        const previous = currentGalleryData;
+        currentGalleryData = await res.json();
+        const ok = await saveGalleryData();
+        if (!ok) { currentGalleryData = previous; renderDashboard(); }
+      } catch (err) {
+        showToast('Restore failed: ' + err.message, true);
       }
     });
 
     // Initialize
+    renderPhotoPreviews();
     checkAuth();
-    loadGalleryData();
   </script>
 </body>
 </html>

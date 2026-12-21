@@ -40,17 +40,17 @@
   {
     "id": "tech-fusion-2026",
     "category": "event",
-    "year": "2025",
+    "year": "2025–2026",
     "role": "Lead Organizer & Founder",
-    "title": "Tech Fusion 2025",
-    "subtitle": "Theme: \"Silent Partner of Every Industry AI\"",
-    "desc": "One day event with 400+ attendees and participation from 15+ universities across the region. Organized technical panels, hackathon tracks, and corporate sponsorships.",
+    "title": "TechFusion 2025 & 2026",
+    "subtitle": "Bahria University Annual Tech Festival · GDG Islamabad",
+    "desc": "Founded and ran Bahria University's annual tech festival in 2025 and again on 14 Nov 2026, with 500+ participants, participation from 15+ universities, technical panels, hackathon tracks and corporate sponsorships.",
     "tags": [
       "50+ Volunteers",
-      "400+ Attendees",
+      "500+ Attendees",
+      "15+ Universities",
       "GDG Islamabad",
-      "Corporate Sponsors",
-      "Agentic AI"
+      "Corporate Sponsors"
     ],
     "images": [
       "img/gallery/uploads/img_1786988170164_b4pnq8.jpg",
@@ -70,11 +70,11 @@
       },
       {
         "title": "Attendees",
-        "value": "400+ Participants"
+        "value": "500+ Participants"
       },
       {
-        "title": "Partners",
-        "value": "GDG Islamabad & BIC"
+        "title": "Editions",
+        "value": "2025 and 2026 (14 Nov 2026)"
       }
     ],
     "actions": [
@@ -185,15 +185,15 @@
     "id": "fast-nuces-lab",
     "category": "research",
     "year": "2026–Pres.",
-    "role": "Research Engineer · NLP & Finance",
-    "title": "FAST-NUCES Data Insights Lab",
+    "role": "Research Intern · Data Pipelines & NLP",
+    "title": "FAST-NUCES DataInsight Lab",
     "subtitle": "Brazilian Energy Market NLP & Price-Gap Analytics",
-    "desc": "Developing an NLP and translation pipeline analyzing ~30,350 processed documents (filtered from ~490k raw scraped articles) to investigate whether Brazilian energy and weather news signals can explain or predict the gap between CMO (marginal operating cost) and actual PLD settlement prices over a 45-day window.",
+    "desc": "Built the data pipeline for a Brazilian energy-market forecasting study: ~490K scraped Portuguese news articles deduplicated (MinHash/LSH) and filtered to ~30K documents, translated with NLLB, topic-labelled with Gemini and sentiment-scored with FinBERT, then merged with PLD/CMO price data across CCEE submarkets. Forecast R² improved from 0.8257 to 0.8755 under walk-forward validation.",
     "tags": [
-      "~30,350 Docs",
-      "NLLB & Argos",
-      "FinBERT Sentiment",
-      "Gemini Topic Labeling"
+      "~490K → ~30K Docs",
+      "ETL Pipeline",
+      "NLLB & FinBERT",
+      "Walk-Forward Validation"
     ],
     "images": [
       "img/gallery/fast-nuces-lab.svg",
@@ -202,19 +202,19 @@
     "facts": [
       {
         "title": "Affiliation",
-        "value": "FAST-NUCES Data Insights Lab"
+        "value": "FAST-NUCES DataInsight Lab"
       },
       {
-        "title": "Corpus Size",
-        "value": "~30,350 Filtered Docs"
+        "title": "Timeline",
+        "value": "Aug 2026 – Present"
       },
       {
-        "title": "Tech Stack",
-        "value": "NLLB, Argos, FinBERT, Gemini"
+        "title": "Corpus",
+        "value": "~490K raw → ~30K curated docs"
       },
       {
-        "title": "Target",
-        "value": "CMO vs PLD Settlement Price-Gap"
+        "title": "Result",
+        "value": "R² 0.8257 → 0.8755 (12-hour forecast)"
       }
     ],
     "actions": [
@@ -229,10 +229,10 @@
     "id": "cradle-labs",
     "category": "research",
     "year": "2025",
-    "role": "Co-Author & Volunteer Research Assistant",
-    "title": "Cradle Labs (Multimodal RAG)",
+    "role": "Volunteer Research Assistant",
+    "title": "Cradle Lab (Multimodal RAG)",
     "subtitle": "Cross-Modal Document Ingestion & Retrieval Grounding",
-    "desc": "Served as a Co-author and Volunteer Research Assistant investigating Multimodal Retrieval-Augmented Generation (Multimodal RAG) systems. Explored multimodal document ingestion and cross-modal retrieval to ground LLM responses in complex visual documents containing tables, diagrams, and text. Surveyed 30+ recent papers to establish benchmark baselines for manuscript under review.",
+    "desc": "Volunteer Research Assistant investigating Multimodal Retrieval-Augmented Generation: multimodal document ingestion and cross-modal retrieval to ground LLM responses in visually dense documents. Owned experiment design and results analysis for a manuscript in preparation; surveyed 30+ recent papers.",
     "tags": [
       "Multimodal RAG",
       "30+ Papers Survey",
@@ -258,7 +258,11 @@
       },
       {
         "title": "Status",
-        "value": "Manuscript Under Review"
+        "value": "Manuscript in Preparation"
+      },
+      {
+        "title": "Timeline",
+        "value": "Jul–Sep 2025"
       }
     ],
     "actions": [
@@ -273,10 +277,10 @@
     "id": "ceai-medical-cv",
     "category": "research",
     "year": "2024",
-    "role": "AI Research Intern · Computer Vision",
-    "title": "Center of Excellence in AI (CEAI)",
+    "role": "AI Intern · Computer Vision Data",
+    "title": "Center of Excellence in AI (CoEAI)",
     "subtitle": "Medical Foot Computer Vision Diagnostic Pipeline",
-    "desc": "AI Research Intern at CEAI (E-8 Islamabad). Built computer vision pipelines for medical foot image diagnosis, processed and verified 500+ annotated medical image samples, and enhanced dataset quality through systematic annotation standards to support iterative model training cycles.",
+    "desc": "AI Intern at CoEAI (Islamabad). Annotated and quality-checked a four-class medical foot-image dataset (500+ samples, Roboflow) for a diabetes computer-vision project, establishing annotation standards that kept labels consistent across training cycles.",
     "tags": [
       "500+ Image Samples",
       "OpenCV Diagnostics",
@@ -302,7 +306,7 @@
       },
       {
         "title": "Duration",
-        "value": "Sep 2024 – Nov 2024"
+        "value": "Sep 2024 – Dec 2024"
       }
     ],
     "actions": [
@@ -407,7 +411,7 @@
     "role": "Final-Year BS Artificial Intelligence",
     "title": "Bahria University Islamabad",
     "subtitle": "BS Artificial Intelligence (Final-Year Candidate)",
-    "desc": "Pursuing BS in Artificial Intelligence (BS AI) at Bahria University, Islamabad Campus (E-8 Campus), with expected graduation in Jul 2027. Completed rigorous coursework including Reinforcement Learning, Robotics (Grade A), Deep Learning, Operating Systems, Machine Learning, Computer Vision, and Data Structures.",
+    "desc": "Final-year BS Artificial Intelligence at Bahria University Islamabad (E-8 Campus), Department of Computer Science, expected to graduate in May 2027. Coursework includes Design and Analysis of Algorithms, Machine Learning, Database Management Systems, Operating Systems, Deep Learning, Reinforcement Learning and Robotics. Final-year project: AutismLens, a multimodal RAG system with a FastAPI backend.",
     "tags": [
       "BS AI (2023–2027)",
       "Reinforcement Learning",
@@ -424,7 +428,7 @@
       },
       {
         "title": "Timeline",
-        "value": "Sep 2023 – Expected Jul 2027"
+        "value": "Sep 2023 – Expected May 2027"
       },
       {
         "title": "Location",
@@ -432,7 +436,7 @@
       },
       {
         "title": "Campus Roles",
-        "value": "Tech Fusion Founder, AI Researcher"
+        "value": "TechFusion Founder, AI Club Lead"
       }
     ],
     "actions": [
@@ -450,7 +454,7 @@
     "role": "Lead & Founder · Tech Fusion / AI Club",
     "title": "AI Community Leadership",
     "subtitle": "Campus Technology Brand & Student Leadership",
-    "desc": "Founded and lead the official campus technology brand and a 50+ volunteer team. Hosted 350+ participants across AI/ML events, secured corporate sponsorships for consecutive editions, and delivered technical deep dives in collaboration with the Bahria Innovation Center.",
+    "desc": "Founded and lead the official campus technology brand and a 50+ volunteer team. Hosted 500+ participants across AI/ML events, secured corporate sponsorships for consecutive editions, and delivered technical deep dives in collaboration with the Bahria Innovation Center.",
     "tags": [
       "50+ Volunteers",
       "Flagship Hackathons",
@@ -472,7 +476,7 @@
       },
       {
         "title": "Flagship Attendance",
-        "value": "350+ Participants"
+        "value": "500+ Participants"
       },
       {
         "title": "Workshops",

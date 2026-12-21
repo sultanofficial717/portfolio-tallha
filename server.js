@@ -1,8 +1,31 @@
+'use strict';
+/**
+ * Local development server. Production runs on Vercel (static dist/ +
+ * serverless functions in /api); this mirrors that behaviour locally:
+ *  - /api/gallery, /api/imagekit-auth, /api/admin-verify use the exact
+ *    same handlers as production.
+ *  - Static files are served from an allowlist (same as scripts/build.mjs)
+ *    with path-traversal protection. Repo internals (server code, docs,
+ *    portfolio.txt, .env, .git) are never served.
+ *  - The old base64 /api/upload endpoint is gone: photos go directly to
+ *    ImageKit from the browser. It returns 410 with an explanation.
+ *
+ * Local env: set IMAGEKIT_PUBLIC_KEY, IMAGEKIT_PRIVATE_KEY,
+ * IMAGEKIT_URL_ENDPOINT and ADMIN_PASSWORD in your shell (see
+ * .env.example). Without them the gallery serves seed data and admin
+ * login/uploads fail with explicit configuration errors, exactly like
+ * production.
+ */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-let PORT = process.env.PORT || 8080;
+const galleryHandler = require('./api/gallery');
+const imagekitAuthHandler = require('./api/imagekit-auth');
+const adminVerifyHandler = require('./api/admin-verify');
+
+const ROOT = __dirname;
+const PORT = process.env.PORT || 8080;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -18,205 +41,118 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.pdf': 'application/pdf',
   '.ico': 'image/x-icon',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-  '.ttf': 'font/ttf'
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
-const UPLOADS_DIR = path.join(__dirname, 'img', 'gallery', 'uploads');
+// Same public allowlist as the production build.
+const PUBLIC_FILES = new Set([
+  'index.html', 'gallery.html', 'admin.html', '404.html', 'favicon.svg',
+  'talha-cv.pdf', 'resume.pdf', 'robots.txt', 'sitemap.xml',
+  'data/gallery-data.json',
+]);
+const PUBLIC_DIRS = ['img'];
 
-// Helper to save base64 data to disk
-function saveBase64Image(dataUrl, originalName = 'photo') {
-  try {
-    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-    
-    // Match data:image/png;base64,.... or raw base64
-    const match = dataUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-    let ext = 'png';
-    let base64Data = dataUrl;
-
-    if (match) {
-      ext = match[1].toLowerCase();
-      if (ext === 'svg+xml') ext = 'svg';
-      if (ext === 'jpeg') ext = 'jpg';
-      base64Data = match[2];
-    } else {
-      const extMatch = path.extname(originalName).replace('.', '').toLowerCase();
-      if (extMatch) ext = extMatch;
-    }
-
-    const filename = `img_${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
-    const filePath = path.join(UPLOADS_DIR, filename);
-    const buffer = Buffer.from(base64Data, 'base64');
-    fs.writeFileSync(filePath, buffer);
-
-    return `img/gallery/uploads/${filename}`;
-  } catch (err) {
-    console.error('Error saving base64 image:', err);
-    return null;
-  }
+function isPublicPath(relPath) {
+  if (PUBLIC_FILES.has(relPath)) return true;
+  return PUBLIC_DIRS.some(dir => relPath === dir || relPath.startsWith(dir + '/'));
 }
 
-function handleRequest(req, res) {
-  let reqUrl = req.url.split('?')[0];
+function sendJson(res, status, payload) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(payload));
+}
 
-  // Enable CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204);
-    res.end();
-    return;
+function serveStatic(req, res, urlPath) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath);
+  } catch (_) {
+    return sendJson(res, 400, { error: 'Malformed URL.' });
   }
+  // Clean-URL aliases, mirroring Vercel cleanUrls.
+  if (decoded === '/' || decoded === '') decoded = '/index.html';
+  else if (decoded === '/gallery' || decoded === '/gallery/') decoded = '/gallery.html';
+  else if (decoded === '/admin' || decoded === '/admin/') decoded = '/admin.html';
+  else if (!path.extname(decoded) && PUBLIC_FILES.has(decoded.slice(1) + '.html')) decoded += '.html';
 
-  // API Endpoint: GET /api/gallery
-  if (req.method === 'GET' && reqUrl === '/api/gallery') {
-    const dataPath = path.join(__dirname, 'data', 'gallery-data.json');
-    fs.readFile(dataPath, 'utf8', (err, data) => {
-      res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
-        'Pragma': 'no-cache',
-        'Expires': '0'
-      });
-      if (err) {
-        res.end('[]');
-      } else {
-        res.end(data);
-      }
-    });
-    return;
+  const relPath = path.posix.normalize(decoded.replace(/^\/+/, ''));
+  // Path traversal / hidden-file protection.
+  if (relPath.startsWith('..') || relPath.split('/').some(part => part.startsWith('.'))) {
+    return serve404(res);
   }
+  if (!isPublicPath(relPath)) return serve404(res);
 
-  // API Endpoint: POST /api/upload (Direct Image Upload)
-  if (req.method === 'POST' && reqUrl === '/api/upload') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const parsed = JSON.parse(body);
-        if (parsed.image) {
-          const savedUrl = saveBase64Image(parsed.image, parsed.name || 'image');
-          if (savedUrl) {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: true, url: savedUrl }));
-            return;
-          }
-        } else if (Array.isArray(parsed.images)) {
-          const urls = parsed.images.map((img, i) => saveBase64Image(img, `image_${i}`));
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, urls }));
-          return;
-        }
-
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'No valid image data provided' }));
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Invalid JSON payload' }));
-      }
-    });
-    return;
-  }
-
-  // API Endpoint: POST /api/gallery
-  if (req.method === 'POST' && reqUrl === '/api/gallery') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        let parsed = JSON.parse(body);
-        if (!Array.isArray(parsed)) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Expected an array of gallery events' }));
-          return;
-        }
-
-        // Automatically convert any embedded base64 images to real files on disk
-        parsed = parsed.map(ev => {
-          if (Array.isArray(ev.images)) {
-            ev.images = ev.images.map((img, idx) => {
-              if (typeof img === 'string' && img.startsWith('data:image/')) {
-                const saved = saveBase64Image(img, `${ev.id || 'event'}_${idx}`);
-                return saved || img;
-              }
-              return img;
-            });
-          }
-          return ev;
-        });
-
-        const dataPath = path.join(__dirname, 'data', 'gallery-data.json');
-        fs.mkdirSync(path.dirname(dataPath), { recursive: true });
-        fs.writeFile(dataPath, JSON.stringify(parsed, null, 2), 'utf8', (writeErr) => {
-          if (writeErr) {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Failed to save data' }));
-          } else {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: true, count: parsed.length, data: parsed }));
-          }
-        });
-      } catch (parseErr) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Invalid JSON body' }));
-      }
-    });
-    return;
-  }
-
-  // Route Aliases
-  if (reqUrl === '/admin' || reqUrl === '/admin/') reqUrl = '/admin.html';
-  if (reqUrl === '/gallery' || reqUrl === '/gallery/') reqUrl = '/gallery.html';
-
-  let filePath = path.join(__dirname, reqUrl === '/' ? 'index.html' : reqUrl);
+  const filePath = path.join(ROOT, relPath);
+  if (!filePath.startsWith(ROOT + path.sep)) return serve404(res);
 
   fs.stat(filePath, (err, stats) => {
-    if (err) {
-      const notFoundPath = path.join(__dirname, '404.html');
-      fs.readFile(notFoundPath, (err404, content404) => {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        if (!err404) {
-          res.end(content404);
-        } else {
-          res.end('<h1>404 Not Found</h1><p><a href="/">Back to Home</a></p>');
-        }
-      });
-      return;
-    }
-
-    if (stats.isDirectory()) {
-      filePath = path.join(filePath, 'index.html');
-    }
-
+    if (err || !stats.isFile()) return serve404(res);
     const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-    fs.readFile(filePath, (error, content) => {
-      if (error) {
-        res.writeHead(500, { 'Content-Type': 'text/plain' });
-        res.end('500 Internal Server Error');
-      } else {
-        res.writeHead(200, { 'Content-Type': contentType });
-        res.end(content);
-      }
-    });
+    const headers = { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' };
+    if (ext === '.html' || ext === '.json') headers['Cache-Control'] = 'no-store';
+    else if (relPath.startsWith('img/gallery/')) headers['Cache-Control'] = 'public, max-age=86400';
+    else if (relPath.startsWith('img/')) headers['Cache-Control'] = 'public, max-age=31536000, immutable';
+    if (relPath === 'admin.html') headers['X-Robots-Tag'] = 'noindex, nofollow';
+    res.writeHead(200, headers);
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(filePath).pipe(res);
   });
+}
+
+function serve404(res) {
+  const notFoundPath = path.join(ROOT, '404.html');
+  fs.readFile(notFoundPath, (err, content) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end('<h1>404 Not Found</h1><p><a href="/">Back to Home</a></p>');
+    }
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(content);
+  });
+}
+
+const API_ROUTES = {
+  '/api/gallery': galleryHandler,
+  '/api/imagekit-auth': imagekitAuthHandler,
+  '/api/admin-verify': adminVerifyHandler,
+};
+
+function handleRequest(req, res) {
+  const urlPath = (req.url || '/').split('?')[0];
+
+  if (API_ROUTES[urlPath]) {
+    // Same-origin only: no CORS headers are emitted.
+    Promise.resolve(API_ROUTES[urlPath](req, res)).catch(err => {
+      console.error('API handler error:', err);
+      if (!res.headersSent) sendJson(res, 500, { error: 'Internal server error.' });
+    });
+    return;
+  }
+
+  if (urlPath === '/api/upload') {
+    return sendJson(res, 410, {
+      error: 'This endpoint was removed. Photos are uploaded directly to ImageKit from the admin page using signed parameters from /api/imagekit-auth.',
+    });
+  }
+  if (urlPath.startsWith('/api/')) {
+    return sendJson(res, 404, { error: 'Unknown API endpoint.' });
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD');
+    return sendJson(res, 405, { error: 'Method not allowed.' });
+  }
+  serveStatic(req, res, urlPath);
 }
 
 function startServer(port) {
   const srv = http.createServer(handleRequest);
-
   srv.listen(port, () => {
-    console.log(`\n==============================================`);
-    console.log(`🚀 Portfolio is running live on localhost!`);
-    console.log(`👉 http://localhost:${port}`);
-    console.log(`==============================================\n`);
+    console.log(`\nPortfolio running at http://localhost:${port}`);
+    console.log('Gallery API: /api/gallery · Admin: /admin · Gallery: /gallery\n');
   });
-
-  srv.on('error', (err) => {
+  srv.on('error', err => {
     if (err.code === 'EADDRINUSE') {
       console.log(`Port ${port} in use, trying ${port + 1}...`);
       startServer(port + 1);
@@ -224,6 +160,9 @@ function startServer(port) {
       console.error('Server error:', err);
     }
   });
+  return srv;
 }
 
-startServer(PORT);
+if (require.main === module) startServer(Number(PORT));
+
+module.exports = { handleRequest, startServer, isPublicPath };

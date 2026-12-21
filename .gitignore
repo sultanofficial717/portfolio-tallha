@@ -4,3 +4,8 @@ _site
 node_modules
 .originkit/
 tmp_tajmirul/
+.env
+.env.*
+!.env.example
+dist/
+.vercel
