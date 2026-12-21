@@ -2235,7 +2235,8 @@
       <div class="projects-container" id="projectsListWrap">
         <!-- Floating Preview Container (Desktop) -->
         <div class="floating-project-preview" id="floatingPreview">
-          <img src="img/projects/thumbnail/dspd-scheme.svg" class="floating-preview-img is-active" id="preview-dspd" alt="DSPD Scheme Preview">
+          <img src="img/projects/thumbnail/pulsegrid.svg" class="floating-preview-img is-active" id="preview-pulsegrid" alt="PulseGrid Preview">
+          <img src="img/projects/thumbnail/dspd-scheme.svg" class="floating-preview-img" id="preview-dspd" alt="DSPD Scheme Preview">
           <img src="img/projects/thumbnail/autismlens.svg" class="floating-preview-img" id="preview-autismlens" alt="AutismLens Preview">
           <img src="img/projects/thumbnail/energy-nlp.svg" class="floating-preview-img" id="preview-energy" alt="Brazilian Energy NLP Preview">
           <img src="img/projects/thumbnail/multimodal-rag.svg" class="floating-preview-img" id="preview-rag" alt="Multimodal RAG Preview">
@@ -2243,12 +2244,34 @@
           <img src="img/projects/thumbnail/medical-foot-cv.svg" class="floating-preview-img" id="preview-footcv" alt="CEAI Foot CV Preview">
         </div>
 
-        <!-- PulseGrid card slot: insert the PulseGrid data-fabric project row here (as _01, renumbering below) once https://github.com/sultanofficial717/pulsegrid-data-fabric is verified live; use its real metrics only. -->
-        <!-- Project Row 1: DSPD -->
-        <div class="project-row" role="button" tabindex="0" data-preview="preview-dspd" onclick="openCaseModal('dspd')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('dspd'))}\" aria-label=\"Open case study for DSPD Scheme">
-          <img src="img/projects/thumbnail/dspd-scheme.svg" class="project-mobile-thumb" alt="DSPD Scheme">
+        <!-- Project Row 1: PulseGrid -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-pulsegrid" onclick="openCaseModal('pulsegrid')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('pulsegrid')}" aria-label="Open case study for PulseGrid Data Fabric">
+          <img src="img/projects/thumbnail/pulsegrid.svg" class="project-mobile-thumb" alt="PulseGrid Data Fabric">
           <div class="project-row-inner">
             <div class="project-num">_01.</div>
+            <div class="project-main-info">
+              <h3 class="project-title">
+                PulseGrid Data Fabric
+                <svg class="project-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </h3>
+              <div class="project-tech-tags">
+                <span>Python · SQL/SQLite</span>
+                <span class="project-tech-dot"></span>
+                <span>Medallion ETL · SCD Type 2</span>
+                <span class="project-tech-dot"></span>
+                <span>Data Quality · REST API</span>
+                <span class="project-tech-dot"></span>
+                <span>123K Ticks → 9,032 OHLCV Windows</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Row 2: DSPD -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-dspd" onclick="openCaseModal('dspd')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('dspd')}" aria-label="Open case study for DSPD Scheme">
+          <img src="img/projects/thumbnail/dspd-scheme.svg" class="project-mobile-thumb" alt="DSPD Scheme">
+          <div class="project-row-inner">
+            <div class="project-num">_02.</div>
             <div class="project-main-info">
               <h3 class="project-title">
                 DSPD Scheme
@@ -2267,11 +2290,11 @@
           </div>
         </div>
 
-        <!-- Project Row 2: AutismLens -->
-        <div class="project-row" role="button" tabindex="0" data-preview="preview-autismlens" onclick="openCaseModal('autismlens')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('autismlens'))}\" aria-label=\"Open case study for AutismLens">
+        <!-- Project Row 3: AutismLens -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-autismlens" onclick="openCaseModal('autismlens')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('autismlens')}" aria-label="Open case study for AutismLens">
           <img src="img/projects/thumbnail/autismlens.svg" class="project-mobile-thumb" alt="AutismLens">
           <div class="project-row-inner">
-            <div class="project-num">_02.</div>
+            <div class="project-num">_03.</div>
             <div class="project-main-info">
               <h3 class="project-title">
                 AutismLens
@@ -2290,11 +2313,11 @@
           </div>
         </div>
 
-        <!-- Project Row 3: Brazilian Energy NLP -->
-        <div class="project-row" role="button" tabindex="0" data-preview="preview-energy" onclick="openCaseModal('energy')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('energy'))}\" aria-label=\"Open case study for Energy Market NLP">
+        <!-- Project Row 4: Brazilian Energy NLP -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-energy" onclick="openCaseModal('energy')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('energy')}" aria-label="Open case study for Energy Market NLP">
           <img src="img/projects/thumbnail/energy-nlp.svg" class="project-mobile-thumb" alt="Brazilian Energy NLP">
           <div class="project-row-inner">
-            <div class="project-num">_03.</div>
+            <div class="project-num">_04.</div>
             <div class="project-main-info">
               <h3 class="project-title">
                 Energy Market NLP
@@ -2313,11 +2336,11 @@
           </div>
         </div>
 
-        <!-- Project Row 4: Multimodal RAG Survey -->
-        <div class="project-row" role="button" tabindex="0" data-preview="preview-rag" onclick="openCaseModal('rag')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('rag'))}\" aria-label=\"Open case study for Multimodal RAG Survey">
+        <!-- Project Row 5: Multimodal RAG Survey -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-rag" onclick="openCaseModal('rag')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('rag')}" aria-label="Open case study for Multimodal RAG Survey">
           <img src="img/projects/thumbnail/multimodal-rag.svg" class="project-mobile-thumb" alt="Multimodal RAG Survey">
           <div class="project-row-inner">
-            <div class="project-num">_04.</div>
+            <div class="project-num">_05.</div>
             <div class="project-main-info">
               <h3 class="project-title">
                 Multimodal RAG Survey
@@ -2336,11 +2359,11 @@
           </div>
         </div>
 
-        <!-- Project Row 5: EDU360 -->
-        <div class="project-row" role="button" tabindex="0" data-preview="preview-edu360" onclick="openCaseModal('edu360')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('edu360')" aria-label="Open case study for EDU360 Talent Matcher">
+        <!-- Project Row 6: EDU360 -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-edu360" onclick="openCaseModal('edu360')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('edu360')}" aria-label="Open case study for EDU360 Talent Matcher">
           <img src="img/projects/thumbnail/edu360.svg" class="project-mobile-thumb" alt="EDU360">
           <div class="project-row-inner">
-            <div class="project-num">_05.</div>
+            <div class="project-num">_06.</div>
             <div class="project-main-info">
               <h3 class="project-title">
                 EDU360 Talent Matcher
@@ -2359,11 +2382,11 @@
           </div>
         </div>
 
-        <!-- Project Row 6: CoEAI Medical Foot CV -->
-        <div class="project-row" role="button" tabindex="0" data-preview="preview-footcv" onclick="openCaseModal('footcv')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('footcv'))}\" aria-label=\"Open case study for Medical Foot CV">
+        <!-- Project Row 7: CoEAI Medical Foot CV -->
+        <div class="project-row" role="button" tabindex="0" data-preview="preview-footcv" onclick="openCaseModal('footcv')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('footcv')}" aria-label="Open case study for Medical Foot CV">
           <img src="img/projects/thumbnail/medical-foot-cv.svg" class="project-mobile-thumb" alt="Medical Foot CV">
           <div class="project-row-inner">
-            <div class="project-num">_06.</div>
+            <div class="project-num">_07.</div>
             <div class="project-main-info">
               <h3 class="project-title">
                 Medical Foot CV
@@ -2927,6 +2950,30 @@
     const caseModalContent = document.getElementById('caseModalContent');
 
     const CASE_STUDIES = {
+      pulsegrid: {
+        title: "PulseGrid: Enterprise Data Fabric for Financial-Institution Data",
+        tag: "DATA ENGINEERING · MEDALLION LAKEHOUSE · OPEN SOURCE",
+        image: "img/projects/thumbnail/pulsegrid.svg",
+        content: `
+          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+            <strong>PulseGrid</strong> is a mini enterprise data platform in pure Python (stdlib + SQLite, zero installs) that runs the full data lifecycle for financial-institution data — streaming ingestion, mastering, quality gating and distribution — against clearly labelled <strong>synthetic</strong> market data with real feed failure modes injected: duplicates, out-of-order and late events, contract violations and mid-stream schema evolution.
+          </p>
+          <div style="background:#1c1c1c; border-left:3px solid hsl(var(--primary)); padding:16px; margin-bottom:24px; border-radius:4px;">
+            <strong style="color:#ffffff;">Verified local run:</strong> 123,360 synthetic tick deliveries &rarr; 120,000 cleansed silver records, 2,400 duplicates deduplicated, 960 contract-violating records quarantined with reasons, 9,032 one-minute OHLCV windows in 13.6s. A full batch re-run loaded 0 records (exactly-once), and 200 late ticks were accepted via watermarking.
+          </div>
+          <h4 style="font-family:var(--font-anton); font-size:20px; color:#ffffff; margin-bottom:12px; text-transform:uppercase;">Architecture</h4>
+          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+            <li><strong>Bronze:</strong> append-only raw landing, SHA-256 content-hash keys, schema-on-read payloads — replayable and idempotent.</li>
+            <li><strong>Silver:</strong> declarative data contracts, deduplication, watermark + allowed lateness, dead-letter quarantine, whole-batch quality gate.</li>
+            <li><strong>Mastering:</strong> SCD Type 2 institution dimension driven by CDC change events, with stale-event quarantine.</li>
+            <li><strong>Gold:</strong> one-minute OHLCV per instrument, institution exposure mart and a data-quality scorecard mart.</li>
+            <li><strong>Lineage &amp; serving:</strong> queryable run manifests plus a REST API exposing OHLCV, institutions, exposure, quality, quarantine and lineage.</li>
+          </ul>
+          <p style="font-size:15px; margin-bottom:24px;">
+            <a href="https://github.com/sultanofficial717/pulsegrid-data-fabric" target="_blank" rel="noopener noreferrer" style="color:#00F050; font-weight:600;">View PulseGrid on GitHub &nearr;</a>
+          </p>
+        `
+      },
       dspd: {
         title: "DSPD: Device-Bound Stateless Password Derivation Scheme",
         tag: "CRYPTOGRAPHY · FIT 2026",

@@ -386,3 +386,18 @@ test('keyboard operability: drawer hidden when closed, chips are buttons, galler
   assert.ok(galleryHtml.includes("card.setAttribute('tabindex', '0')"));
   assert.ok(!galleryHtml.includes('<img src=""'));
 });
+
+test('project rows: valid onkeydown handlers, no malformed attributes (round-2 regression)', () => {
+  assert.ok(!indexHtml.includes('))}\\"'), 'no extra-paren escaped-quote handler remnants');
+  const rows = indexHtml.match(/<div class="project-row"[^>]*>/g) || [];
+  assert.equal(rows.length, 7, 'seven project rows incl. PulseGrid');
+  for (const row of rows) {
+    assert.ok(!row.includes('\\"'), `no escaped quotes in row: ${row}`);
+    const m = row.match(/onkeydown="if\(event\.key==='Enter'\|\|event\.key===' '\)\{event\.preventDefault\(\);openCaseModal\('(\w+)'\)\}"/);
+    assert.ok(m, `balanced onkeydown handler in row: ${row}`);
+    assert.ok(row.includes(`onclick="openCaseModal('${m[1]}')"`), 'onclick/onkeydown keys match');
+    assert.ok(row.includes('aria-label="Open case study for '), 'aria-label present and quoted');
+  }
+  assert.ok(indexHtml.includes('pulsegrid: {'), 'PulseGrid case study present');
+  assert.ok(indexHtml.includes('img/projects/thumbnail/pulsegrid.svg'), 'PulseGrid thumbnail wired');
+});
