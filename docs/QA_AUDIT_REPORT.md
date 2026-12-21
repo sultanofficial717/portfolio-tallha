@@ -94,7 +94,21 @@ server traversal protection, vercel.json routing, build allowlist.
 | LinkedIn URL fetch | 999 anti-bot (above). |
 
 ### B.4 Live verification after deploy
-_(Recorded after push — see final section of this report in the repo/workspace copy.)_
+Commit `c605933d76db68f2df3af5cc32d6d8078f965268` pushed to `main`
+(19 files); Vercel deployed within ~1 minute. Verified live:
+- `/` serves the new title "Talha Rehman — Data & AI Engineer | Python, SQL,
+  Backend APIs", May 2027 / 500+ participants / Google Developers Group
+  Islamabad present, old typo absent; security headers present (CSP subset,
+  X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy).
+- `/gallery`, `/admin`, `/data/gallery-data.json`, `/talha-cv.pdf`,
+  `/robots.txt`, `/sitemap.xml`, stack icon and an existing gallery photo
+  → 200. Admin page contains no demo credentials.
+- `GET /api/gallery` → 200 JSON, `source: "seed"`, `configured: false`,
+  11 events (correct graceful degradation before ImageKit setup).
+- `POST /api/admin-verify` → 503 naming the missing env vars.
+- `/server.js`, `/portfolio.txt`, `/package.json`, `/docs/QA_AUDIT_REPORT.md`,
+  unknown page → 404 (repo internals no longer public; before this change
+  `/server.js` and `/portfolio.txt` returned 200 and `/api/gallery` 404).
 
 ---
 
