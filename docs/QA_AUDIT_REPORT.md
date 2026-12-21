@@ -46,7 +46,7 @@
 ## B. Testing Summary
 
 ### B.1 Automated regression suite (`npm test`, node:test, zero deps)
-**32 tests, 32 passed, 0 failed.** Covers: ImageKit HMAC-SHA1 signature,
+**34 tests, 34 passed, 0 failed.** Covers: ImageKit HMAC-SHA1 signature,
 upload-auth expiry/token uniqueness, constant-time compare, gallery schema
 validation (base64 rejection, duplicate IDs, `javascript:` URLs, action-URL
 filtering), all three API handlers (seed fallback, 503 unconfigured, 401
@@ -110,6 +110,14 @@ Commit `c605933d76db68f2df3af5cc32d6d8078f965268` pushed to `main`
   unknown page → 404 (repo internals no longer public; before this change
   `/server.js` and `/portfolio.txt` returned 200 and `/api/gallery` 404).
 
+### B.5 Round-2 fixes — LOCAL ONLY, push blocked
+Issues #13–#14 below were fixed and tested locally (34/34) after the live
+deploy above. The connector push of those 5 files failed once with
+`403 Resource not accessible by integration` (GitHub App contents
+permission) and was not retried. They are packaged for manual upload in
+`portfolio-round2-changed-files.zip`; live verification of round 2 is
+pending Talha's upload + Vercel redeploy. Everything in B.4 remains live.
+
 ---
 
 ## C. Issues Found & Fixed
@@ -131,6 +139,9 @@ Medium = wrong content/UX, Low = polish.
 | 10 | Medium | **Typos:** "Google Deveoper Group", "an member", HAT paragraph (`produt/concpet/realated`), voice greeting "specifc". | Rewritten. | Banned-string tests. |
 | 11 | Low | `target="_blank"` without `rel=noopener`; burger `aria-expanded` never toggled; gallery had no loading/error state; modal year defaulted to hardcoded 2026; immutable 1-year cache also covered gallery uploads; `Permissions-Policy: microphone=*`; deprecated `X-XSS-Protection`. | All fixed: rel added, aria sync, loading/error+retry states, cache split (immutable only tech/logo/projects, gallery 1d+swr), `microphone=(self)`, CSP subset (`frame-ancestors/base-uri/object-src/form-action`), admin `noindex/no-store`. | Tests + header review. |
 | 12 | Low | Sitemap/robots pointed at old GitHub Pages domain; admin indexable. | Production domain, `/admin` + `/api/` disallowed, `X-Robots-Tag` on admin. | File review. |
+
+| 13 | High | **Unguarded GSAP:** if the cdnjs script failed, the single inline script died and the preloader overlay trapped the page; ScrollTrigger was loaded/registered but never used; a GitHub stars fetch targeted non-existent elements on every load. | GSAP no-op stub + 3.5s preloader fallback on both pages, ScrollTrigger removed, dead fetch removed, voice temperature 2 → 0.7. | Regression tests + syntax checks. |
+| 14 | Medium | **Keyboard traps:** closed mobile drawer links stayed focusable off-screen (no visibility/Escape); project-row Space scrolled the page; voice chips were clickable spans; gallery cards were click-only; lightbox wheel skipped many photos per gesture; modal `<img src="">` fired a junk request. | Drawer visibility transition + Escape-to-close + aria-expanded sync; Space preventDefault; chips are real buttons; gallery cards focusable with Enter/Space; wheel throttled (350ms); empty src removed; local dev server binds 127.0.0.1 by default. | Regression tests. |
 
 ### S&P Global tailoring (truthful)
 Headline/meta/about/stack/experience reframed to data pipelines + backend
@@ -205,15 +216,22 @@ need careful allowlisting with live testing.
    ImageKit media library. Reads cache-bust with `?v=<timestamp>` because
    ImageKit CDN caches files up to 1 year by default.
 5. **Follow-ups not done:** PulseGrid card (slot left, awaiting verified
-   repo), delete legacy Jekyll/Next remnants + unused deps, pin/lazy-load
-   Vapi bundles, migrate existing gallery covers to ImageKit, full CSP with
+   repo), delete legacy Jekyll/Next remnants (the dead `_includes/` still
+   contains the original template author's name/email — no longer deployed,
+   but should be deleted from the repo) + unused deps, pin/lazy-load Vapi
+   bundles, migrate existing gallery covers to ImageKit, full CSP with
    live testing, visual/responsive browser pass.
+6. **Vapi mismatch:** index and gallery use different Vapi public
+   key/assistant ID pairs and different SDK builds; at most one is the
+   intended assistant and gallery likely always falls back to speech
+   synthesis. Talha should confirm which assistant is live, then unify +
+   pin one official SDK version and domain-restrict the key.
 
 ## G. Final Quality Assessment
 
 **Functionally stable but needs improvement — ready pending ImageKit env
 setup.** Content, gallery rendering, API error handling, security fixes and
-the deploy pipeline are tested (32/32 automated + local runtime probes).
+the deploy pipeline are tested (34/34 automated + local runtime probes).
 The one unproven path is a real ImageKit upload/save, which is blocked
 solely on Talha's account/env vars; until then the site degrades honestly
 (seed gallery, explicit admin errors) instead of faking success.

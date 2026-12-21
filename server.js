@@ -148,7 +148,7 @@ function handleRequest(req, res) {
 
 function startServer(port) {
   const srv = http.createServer(handleRequest);
-  srv.listen(port, () => {
+  srv.listen(port, process.env.HOST || '127.0.0.1', () => {
     console.log(`\nPortfolio running at http://localhost:${port}`);
     console.log('Gallery API: /api/gallery · Admin: /admin · Gallery: /gallery\n');
   });

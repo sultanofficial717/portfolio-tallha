@@ -23,9 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet">
 
-  <!-- GSAP 3 & ScrollTrigger -->
+  <!-- GSAP 3 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <!-- Vapi Web SDK for AI Voice Agent -->
   <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web/dist/vapi.js"></script>
@@ -1334,7 +1333,7 @@
         <button class="carousel-nav-btn prev-btn" id="carouselPrevBtn" aria-label="Previous picture">←</button>
         
         <div class="modal-active-img-wrap" id="modalActiveImgWrap">
-          <img src="" id="modalActiveImg" alt="Event preview" onerror="this.src='img/gallery/tech-fusion-event.svg'">
+          <img id="modalActiveImg" alt="Event preview" onerror="this.onerror=null;this.src='img/gallery/tech-fusion-event.svg'">
         </div>
 
         <button class="carousel-nav-btn next-btn" id="carouselNextBtn" aria-label="Next picture">→</button>
@@ -1444,7 +1443,20 @@
 
   <!-- JavaScript -->
   <script>
-    gsap.registerPlugin(ScrollTrigger);
+    // GSAP resilience: if the CDN fails, animations become no-ops and the
+    // preloader still lifts — the page must never be trapped behind it.
+    if (typeof window.gsap === 'undefined') {
+      const chain = { to: () => chain, from: () => chain, fromTo: () => chain, set: () => chain, call: () => chain, eventCallback: () => chain };
+      window.gsap = { registerPlugin: () => {}, timeline: () => chain, to: () => {}, set: () => {}, fromTo: () => {} };
+    }
+    setTimeout(() => {
+      const pre = document.getElementById('preloader');
+      if (pre && getComputedStyle(pre).opacity !== '0') {
+        pre.style.opacity = '0';
+        pre.style.pointerEvents = 'none';
+        setTimeout(() => { pre.style.display = 'none'; }, 400);
+      }
+    }, 3500);
 
     /* ================= 1. PRELOADER ANIMATION ================= */
     window.addEventListener('DOMContentLoaded', () => {
@@ -1670,6 +1682,9 @@
         card.className = 'photo-stack-card';
         card.setAttribute('data-category', ev.category);
         card.setAttribute('data-id', ev.id);
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Open photo stack: ' + (ev.title || 'milestone'));
 
         const images = safeImages(ev);
         const coverImg = optimizedImg(images[0], 900);
@@ -1709,6 +1724,12 @@
 
         card.addEventListener('click', () => {
           openPhotoScrollModal(ev);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPhotoScrollModal(ev);
+          }
         });
 
         galleryGrid.appendChild(card);
@@ -1854,13 +1875,13 @@
 
     // Mouse wheel scrolling on showcase area scrolls through pictures
     const modalShowcaseArea = document.querySelector('.modal-showcase-area');
+    let lastWheelNav = 0;
     modalShowcaseArea.addEventListener('wheel', (e) => {
       e.preventDefault();
-      if (e.deltaY > 0) {
-        setActivePhoto(currentPhotoIndex + 1);
-      } else {
-        setActivePhoto(currentPhotoIndex - 1);
-      }
+      const now = Date.now();
+      if (now - lastWheelNav < 350 || Math.abs(e.deltaY) < 8) return;
+      lastWheelNav = now;
+      setActivePhoto(currentPhotoIndex + (e.deltaY > 0 ? 1 : -1));
     }, { passive: false });
 
     /* ================= 7. AI VOICE AGENT WIDGET LOGIC ================= */

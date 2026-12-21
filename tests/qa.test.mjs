@@ -369,3 +369,20 @@ test('build allowlist excludes repo internals', () => {
   }
   assert.ok(build.includes("'index.html'") && build.includes("'data/gallery-data.json'"));
 });
+
+test('GSAP failure cannot trap the page (guard + preloader fallback, no unused ScrollTrigger)', () => {
+  for (const html of [indexHtml, galleryHtml]) {
+    assert.ok(html.includes("typeof window.gsap === 'undefined'"));
+    assert.ok(!html.includes('ScrollTrigger.min.js'));
+    assert.ok(!html.includes('registerPlugin(ScrollTrigger)'));
+  }
+  assert.ok(!indexHtml.includes('starCount'), 'dead GitHub stars fetch removed');
+  assert.ok(!indexHtml.includes('temperature: 2'));
+});
+
+test('keyboard operability: drawer hidden when closed, chips are buttons, gallery cards focusable', () => {
+  assert.ok(indexHtml.includes('visibility: hidden'));
+  assert.ok(indexHtml.includes('<button type="button" class="query-chip"'));
+  assert.ok(galleryHtml.includes("card.setAttribute('tabindex', '0')"));
+  assert.ok(!galleryHtml.includes('<img src=""'));
+});
