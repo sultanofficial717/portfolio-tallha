@@ -44,10 +44,10 @@
     "role": "Lead Organizer & Founder",
     "title": "TechFusion 2025 & 2026",
     "subtitle": "Bahria University Annual Tech Festival · GDG Islamabad",
-    "desc": "Founded and ran Bahria University's annual tech festival in 2025 and again on 14 Nov 2026, with 500+ participants, participation from 15+ universities, technical panels, hackathon tracks and corporate sponsorships.",
+    "desc": "Founded and ran Bahria University's annual tech festival in 2025 and again on 14 Nov 2026, with 500+ students and professionals, participation from 15+ universities, technical panels, hackathon tracks and corporate sponsorships.",
     "tags": [
       "50+ Volunteers",
-      "500+ Attendees",
+      "500+ Students & Professionals",
       "15+ Universities",
       "GDG Islamabad",
       "Corporate Sponsors"
@@ -70,7 +70,7 @@
       },
       {
         "title": "Attendees",
-        "value": "500+ Participants"
+        "value": "500+ Students & Professionals"
       },
       {
         "title": "Editions",
@@ -280,9 +280,9 @@
     "role": "AI Intern · Computer Vision Data",
     "title": "Center of Excellence in AI (CoEAI)",
     "subtitle": "Medical Foot Computer Vision Diagnostic Pipeline",
-    "desc": "AI Intern at CoEAI (Islamabad). Annotated and quality-checked a four-class medical foot-image dataset (500+ samples, Roboflow) for a diabetes computer-vision project, establishing annotation standards that kept labels consistent across training cycles.",
+    "desc": "AI Intern at CoEAI (Islamabad). Annotated and quality-checked a four-class medical foot-image dataset (5000+ images, Roboflow) for a diabetes computer-vision project, establishing annotation standards that kept labels consistent across training cycles.",
     "tags": [
-      "500+ Image Samples",
+      "5000+ Images",
       "OpenCV Diagnostics",
       "Quality Control",
       "Medical Foot CV"
@@ -298,7 +298,7 @@
       },
       {
         "title": "Dataset Size",
-        "value": "500+ Annotated Medical Samples"
+        "value": "5000+ Annotated Medical Images"
       },
       {
         "title": "Tools",
@@ -454,7 +454,7 @@
     "role": "Lead & Founder · Tech Fusion / AI Club",
     "title": "AI Community Leadership",
     "subtitle": "Campus Technology Brand & Student Leadership",
-    "desc": "Founded and lead the official campus technology brand and a 50+ volunteer team. Hosted 500+ participants across AI/ML events, secured corporate sponsorships for consecutive editions, and delivered technical deep dives in collaboration with the Bahria Innovation Center.",
+    "desc": "Founded and lead the official campus technology brand and a 50+ volunteer team. Hosted 500+ students and professionals across AI/ML events, secured corporate sponsorships for consecutive editions, and delivered technical deep dives in collaboration with the Bahria Innovation Center.",
     "tags": [
       "50+ Volunteers",
       "Flagship Hackathons",
@@ -476,7 +476,7 @@
       },
       {
         "title": "Flagship Attendance",
-        "value": "500+ Participants"
+        "value": "500+ Students & Professionals"
       },
       {
         "title": "Workshops",

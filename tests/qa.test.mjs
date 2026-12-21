@@ -228,7 +228,8 @@ test('fetchGallery reads ImageKit JSON with cache-busting, falls back on 404', a
 
 /* ---------- content consistency ---------- */
 test('no known typos / stale dates / contradictory figures in live pages', () => {
-  const banned = ['Deveoper', 'produt', 'concpet', 'realated', 'an member', '5000+',
+  const banned = ['Deveoper', 'produt', 'concpet', 'realated', 'an member', '500+ participants', '500+ samples',
+    '500+ annotated', '500+ clinical', '500+ Attendees', '500+ Participants',
     '350+ participants', '350+ Attendees', 'Jun–Aug 2025', 'Jun 2025 – Aug 2025',
     'Jul 2026 – Present', 'Sep–Nov 2024', 'Sep 2024 – Nov 2024', 'Jul 2027',
     'talha-rehman-aiengineer', 'specifc'];
@@ -238,14 +239,14 @@ test('no known typos / stale dates / contradictory figures in live pages', () =>
     }
   }
   const seedText = JSON.stringify(seed);
-  for (const phrase of ['350+', '400+', 'Jul 2027', 'Nov 2024']) {
+  for (const phrase of ['350+', '400+', 'Jul 2027', 'Nov 2024', '500+ participants', '500+ samples', '500+ Image', '500+ Annotated', '500+ Attendees', '500+ Participants']) {
     assert.ok(!seedText.includes(phrase), `gallery-data.json still contains "${phrase}"`);
   }
 });
 
 test('current profile facts present', () => {
   for (const phrase of ['May 2027', 'Aug 2026 – Present', 'Jul 2025 – Sep 2025',
-    'Sep 2024 – Dec 2024', '500+ participants', 'Google Developers Group Islamabad',
+    'Sep 2024 – Dec 2024', '500+ students and professionals', '5000+', 'Google Developers Group Islamabad',
     'Data &amp; AI', 'Python/SQL']) {
     assert.ok(indexHtml.includes(phrase), `index.html missing "${phrase}"`);
   }

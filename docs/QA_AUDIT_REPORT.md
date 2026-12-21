@@ -97,7 +97,7 @@ server traversal protection, vercel.json routing, build allowlist.
 Commit `c605933d76db68f2df3af5cc32d6d8078f965268` pushed to `main`
 (19 files); Vercel deployed within ~1 minute. Verified live:
 - `/` serves the new title "Talha Rehman — Data & AI Engineer | Python, SQL,
-  Backend APIs", May 2027 / 500+ participants / Google Developers Group
+  Backend APIs", May 2027 / TechFusion figure (later confirmed as 500+ students and professionals) / Google Developers Group
   Islamabad present, old typo absent; security headers present (CSP subset,
   X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy).
 - `/gallery`, `/admin`, `/data/gallery-data.json`, `/talha-cv.pdf`,
@@ -134,7 +134,7 @@ Medium = wrong content/UX, Low = polish.
 | 5 | High | **Stored XSS sinks:** gallery/admin interpolated event title/desc/tags/facts/actions/image URLs into `innerHTML` unescaped. | `escapeHtml` on all user-entered fields, `isSafeUrl` allowlist (blocks `javascript:`/`data:`), server-side validation mirrors it, base64 images rejected on save. | Tests for sinks + validation. |
 | 6 | Medium | **Path traversal / unsafe static server:** old `server.js` joined URL path directly, CORS `*`, unauthenticated base64 upload writing to disk, no body limits. | Allowlist + normalization + hidden-file block, no CORS wildcard, upload endpoint removed (410), JSON body cap 1MB, correct 404/405. | 23 path probes incl. traversal variants. |
 | 7 | Medium | **Catch-all route** in vercel.json rewrote unknown paths to `index.html`, swallowing `/api/*` and masking real 404s. | Removed legacy `routes`; cleanUrls + real `404.html`; API functions reachable. | vercel.json test; live `/api/gallery` check in B.4. |
-| 8 | Medium | **Content contradictions:** medical-foot 5000+ vs 500+; TechFusion 350+/400+ and "upcoming"/"organizing 2026" after it ran; internship dates vs CV (Cradle, CoEAI, FAST-NUCES); graduation Jul 2027 vs confirmed May 2027; DSPD "Elsevier major revision / no published papers" vs CV "presented at FIT 2026"; LinkedIn URL mismatch; og:url pointing at GitHub Pages. | Aligned everywhere (pages, seed JSON, agent knowledge base, README, sitemap/robots): 500+ samples, TechFusion 2025 & 2026 with 500+ participants, CV dates, May 2027, FIT 2026 presented + manuscripts "in preparation", current LinkedIn, production og/sitemap URLs. | Consistency tests ban the old strings. Figures for Talha to confirm in F. |
+| 8 | Medium | **Content contradictions:** medical-foot 5000+ vs 500+; TechFusion 350+/400+ and "upcoming"/"organizing 2026" after it ran; internship dates vs CV (Cradle, CoEAI, FAST-NUCES); graduation Jul 2027 vs confirmed May 2027; DSPD "Elsevier major revision / no published papers" vs CV "presented at FIT 2026"; LinkedIn URL mismatch; og:url pointing at GitHub Pages. | Aligned everywhere (pages, seed JSON, agent knowledge base, README, sitemap/robots): initially 500+ samples / 500+ participants — corrected 2026-12-21 after Talha confirmed the true figures: 5000+ medical-foot images, TechFusion 2025 & 2026 with 500+ students and professionals, CV dates, May 2027, FIT 2026 presented + manuscripts "in preparation", current LinkedIn, production og/sitemap URLs. | Consistency tests ban the old strings. Figures confirmed by Talha 2026-12-21 (see F.2); site updated to 5000+ images / 500+ students and professionals. |
 | 9 | Medium | **Stack icons mismatched labels** (Python badge loaded `js.png`, PyTorch→React, etc.). No Python/PyTorch icon files exist in repo. | Stack reorganized for data/backend role; badges use correct existing icons (PostgreSQL, JS, TS, Next, React, Git, Docker) or text-only. | Icon↔label test. |
 | 10 | Medium | **Typos:** "Google Deveoper Group", "an member", HAT paragraph (`produt/concpet/realated`), voice greeting "specifc". | Rewritten. | Banned-string tests. |
 | 11 | Low | `target="_blank"` without `rel=noopener`; burger `aria-expanded` never toggled; gallery had no loading/error state; modal year defaulted to hardcoded 2026; immutable 1-year cache also covered gallery uploads; `Permissions-Policy: microphone=*`; deprecated `X-XSS-Protection`. | All fixed: rel added, aria sync, loading/error+retry states, cache split (immutable only tech/logo/projects, gallery 1d+swr), `microphone=(self)`, CSP subset (`frame-ancestors/base-uri/object-src/form-action`), admin `noindex/no-store`. | Tests + header review. |
@@ -205,9 +205,11 @@ need careful allowlisting with live testing.
    `IMAGEKIT_URL_ENDPOINT`, `ADMIN_PASSWORD` (Production) → redeploy →
    test `/admin` upload + save, check `/gallery` in a private window.
    Step-by-step also in README. Do not paste keys in chat.
-2. **Confirm figures:** TechFusion 500+ participants (per techfusionbu.com;
-   portfolio previously said 350+/400+), medical-foot 500+ samples (seed
-   value; experience section previously said 5000+), DSPD status
+2. **Figures — RESOLVED 2026-12-21:** Talha confirmed TechFusion =
+   500+ students and professionals joined, and medical-foot dataset =
+   5000+ images (the audit's initial alignment to 500+ samples was wrong;
+   the original experience section's 5000+ was correct). Site, gallery
+   seed, agent KB and tests updated accordingly. Still open: DSPD status
    (FIT 2026 presented per CV vs older Elsevier-major-revision text).
 3. **CV PDF** (`talha-cv.pdf`) still says Jul 2027 — replace with corrected
    CV when ready; portfolio text now says May 2027.
