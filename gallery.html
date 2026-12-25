@@ -1409,13 +1409,6 @@
   [data-theme="dark"]{--header-bg:rgba(10,10,10,.97)}
   .site-header{background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--hairline)}
-  .card-media-wrap{height:auto;aspect-ratio:16/9}
-  .card-media-wrap img,.card-media-wrap svg{object-fit:contain;background:var(--surface-2)}
-  .card-badges-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .card-badges-row .card-overlay-badge,.card-badges-row .card-year-badge,.card-badges-row .card-stack-count-badge{
-    position:static;color:var(--ink);background:var(--surface-2);border:1px solid var(--hairline);
-    backdrop-filter:none;padding:4px 10px;border-radius:2px}
-  .card-badges-row .card-stack-count-badge{background:var(--signal);color:#111;border-color:var(--signal)}
   .photo-scroll-dialog{overflow-y:auto;max-height:94dvh}
   .modal-showcase-area{height:min(420px,44dvh);flex-shrink:0}
   </style>
@@ -1902,14 +1895,12 @@
           <div class="card-front">
             <div class="card-media-wrap">
               <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(ev.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/gallery/tech-fusion-event.svg'">
+              <span class="card-overlay-badge badge-${escapeHtml(ev.category)}">${escapeHtml(formatCategoryName(ev.category))}</span>
+              <span class="card-year-badge">${escapeHtml(ev.year || '')}</span>
+              <span class="card-stack-count-badge">📷 ${count} ${count === 1 ? 'Photo' : 'Photos Stack'}</span>
             </div>
 
             <div class="card-body">
-              <div class="card-badges-row">
-                <span class="card-overlay-badge badge-${escapeHtml(ev.category)}">${escapeHtml(formatCategoryName(ev.category))}</span>
-                <span class="card-year-badge">${escapeHtml(ev.year || '')}</span>
-                <span class="card-stack-count-badge">📷 ${count} ${count === 1 ? 'Photo' : 'Photos Stack'}</span>
-              </div>
               <div>
                 <p class="card-role">${escapeHtml(ev.role || 'Contributor')}</p>
                 <h3 class="card-title">${escapeHtml(ev.title)}</h3>
