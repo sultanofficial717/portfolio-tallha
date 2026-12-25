@@ -1478,7 +1478,7 @@
         </h1>
 
         <p class="gallery-hero-desc">
-          Click on any photo stack to open the fullscreen picture browser and scroll through all high-resolution event captures, research diagrams, and verified journey snapshots.
+          Click a photo stack to open it. Scroll through event photos, research diagrams, and journey snapshots.
         </p>
 
         <!-- Filter Tabs -->
@@ -1856,6 +1856,43 @@
       return map[cat] || (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : 'Milestone');
     }
 
+
+    /* Plain-language card copy (copy audit 2026-12-25): same facts and
+       numbers, short sentences. Applied at render; source data unchanged. */
+    const PLAIN_DESC = [
+      ['I had the opportunity to represent Bahria University',
+       'I represented Bahria University Islamabad at the Capital Youth Expo. I was a University Ambassador. I met students and guests. The event celebrated youth, new ideas, and talent.'],
+      ['Presented automated AI-driven talent matching',
+       'I presented an AI system that matches people to jobs. Industry leaders and teachers reviewed it. They checked the design and tested how well it works.'],
+      ["Founded and ran Bahria University's annual tech festival",
+       "I founded Bahria University's annual tech festival. We ran it in 2025 and again on 14 Nov 2026. Over 500 students and professionals came. More than 15 universities took part. We held talks and hackathons, with company sponsors."],
+      ['Lead the data and registration team',
+       'I led the data and registration team at the AISeekho Builders Day hackathon. GDG Islamabad held it at NIC Islamabad. We built prototypes with Google AI Studio and Gemini 1.5. We used structured JSON prompts.'],
+      ['Curated and hosted "The Two AI"',
+       'I hosted "The Two AI" panel at Bahria University. We linked AI with philosophy and human consciousness. We also talked about safe systems and ethics. International guests, teachers, and 150+ students joined.'],
+      ['Built the data pipeline for a Brazilian energy-market',
+       'I built the data pipeline for a Brazilian energy market study. We collected about 490K Portuguese news articles. We removed duplicates and kept about 30K. We translated them with NLLB. Gemini added topics. FinBERT scored sentiment. Then we merged the data with PLD/CMO data.'],
+      ['Volunteer Research Assistant investigating Multimodal',
+       'I worked as a Volunteer Research Assistant on Multimodal RAG. The system reads documents with text and images. It finds the right parts across both. This helps the LLM answer from dense documents. I designed the experiments and checked the results. We are preparing a paper from this work.'],
+      ['AI Intern at CoEAI',
+       'I was an AI Intern at CoEAI in Islamabad. I labelled and checked medical foot images. The dataset had 5000+ images in four classes. We used Roboflow. I set labelling rules so labels stayed the same in each training round.'],
+      ['Had a great experience as part of Google Developer Groups',
+       'I helped GDG Islamabad organize and host "AI, Unlocked: From Skills to Portfolio". It was at Innovation Hive, USEFP. We brought developers together. We helped them turn AI skills into real projects.'],
+      ['We visited S&P Global',
+       'We visited S&P Global with the Elevate Program by TIE Islamabad. We saw how the office works. We met professionals and learned about corporate life. It was a useful day.'],
+      ['I had the opportunity to deliver a session',
+       'I gave a session on "The Future of World Models". I explained how LLMs work today. I also shared their limits. The session was part of Khudi Hour at NICAT. Yaari Pakistan organized it.'],
+      ['Founded and lead the official campus technology brand',
+       'I founded and lead the official campus technology brand. I lead a team of 50+ volunteers. We hosted 500+ students and professionals at AI/ML events. Companies sponsored our events each year. We also held deep technical sessions with the Bahria Innovation Center.']
+    ];
+    function plainDesc(desc) {
+      if (!desc) return desc;
+      for (const [prefix, plain] of PLAIN_DESC) {
+        if (desc.startsWith(prefix)) return plain;
+      }
+      return desc;
+    }
+
     function renderGalleryStacks() {
       updateTabCounts();
       galleryGrid.innerHTML = '';
@@ -1904,7 +1941,7 @@
               <div>
                 <p class="card-role">${escapeHtml(ev.role || 'Contributor')}</p>
                 <h3 class="card-title">${escapeHtml(ev.title)}</h3>
-                <p class="card-desc">${escapeHtml(ev.desc || '')}</p>
+                <p class="card-desc">${escapeHtml(plainDesc(ev.desc || ''))}</p>
                 <div class="card-tags-row">
                   ${(ev.tags || []).map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join('')}
                 </div>
@@ -1969,7 +2006,7 @@
       modalYear.textContent = eventData.year || '';
       modalTitle.textContent = eventData.title;
       modalSubtitle.textContent = eventData.subtitle || '';
-      modalDesc.textContent = eventData.desc || '';
+      modalDesc.textContent = plainDesc(eventData.desc || '');
 
       const images = safeImages(eventData);
 
