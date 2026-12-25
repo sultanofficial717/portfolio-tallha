@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>/* talha-theme: apply saved theme before paint (default light paper) */
+  (function(){try{var t=localStorage.getItem('talha-portfolio-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
   <title>Talha Rehman — Machine Learning &amp; NLP | Community Builder | Founder, Techfusion</title>
   <meta name="description" content="Portfolio of Talha Rehman: Machine Learning and NLP, turning data into business impact. Community Builder and Founder of Techfusion, based in Islamabad.">
   <meta name="keywords" content="Talha Rehman, Data Engineer, Software Engineer, Python, SQL, PostgreSQL, FastAPI, REST APIs, Data Pipelines, ETL, NLP, RAG, Islamabad, Bahria University, FAST-NUCES, AutismLens">
@@ -49,7 +51,7 @@
       --text-2xl: clamp(2rem, 3.5vw, 2.75rem); /* 32px-44px - Section titles */
       --text-hero: clamp(2.5rem, 6.5vw, 5rem);   /* 40px-80px - Hero display */
 
-      --background: 0 0% 13%; /* #212121 */
+      --background: 60 9% 94%; /* paper (themed below) */
       --background-light: 0 0% 19%; /* #303030 */
       --background-dark: 0 0% 8%; /* #141414 */
       --foreground: 0 0% 87%; /* #dedede */
@@ -59,11 +61,11 @@
       --border: 0 0% 22%; /* #383838 */
       --border-subtle: 0 0% 16%; /* #282828 */
 
-      --primary: 140 100% 47%; /* #00F050 - Vibrant Neon Green */
+      --primary: 46 100% 50%; /* #FFC400 signal yellow (themed below) */
       --primary-hover: 140 100% 40%;
-      --primary-glow: rgba(0, 240, 80, 0.25);
+      --primary-glow: rgba(255, 196, 0, 0.25);
       
-      --secondary: 193 100% 47%; /* #00D4F0 - Electric Cyan */
+      --secondary: 0 0% 38%; /* neutral gray (themed below) */
       --muted: 0 0% 16%;
       --muted-foreground: 0 0% 65%; /* #a6a6a6 */
 
@@ -747,9 +749,9 @@
     }
 
     @keyframes pulseGlow {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 80, 0.7); }
-      70% { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(0, 240, 80, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 80, 0); }
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 196, 0, 0.7); }
+      70% { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(255, 196, 0, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 196, 0, 0); }
     }
 
     /* Right Stats Column (Issue 10 fix: Crisp neutral white to avoid competing with CTA) */
@@ -1319,8 +1321,8 @@
       letter-spacing: 0.75px;
       text-transform: none;
       color: hsl(var(--primary));
-      background: rgba(0, 240, 80, 0.08);
-      border: 1px solid rgba(0, 240, 80, 0.25);
+      background: rgba(255, 196, 0, 0.08);
+      border: 1px solid rgba(255, 196, 0, 0.25);
       padding: 4px 10px;
       border-radius: 4px;
       margin-bottom: 14px;
@@ -1469,7 +1471,7 @@
       border-radius: 50%;
       background: #141414;
       border: 2px solid hsl(var(--primary));
-      box-shadow: 0 0 25px rgba(0, 240, 80, 0.35);
+      box-shadow: 0 0 25px rgba(255, 196, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1481,7 +1483,7 @@
 
     .voice-circle-btn:hover {
       transform: scale(1.1);
-      box-shadow: 0 0 35px rgba(0, 240, 80, 0.6);
+      box-shadow: 0 0 35px rgba(255, 196, 0, 0.6);
     }
 
     .voice-circle-icon {
@@ -1706,6 +1708,298 @@
       color: #ffffff;
     }
   </style>
+
+  <style id="waleed-style">
+  /* ======================================================================
+     WALEED-INSPIRED RESTYLE (adapted): warm paper / near-black, signal
+     yellow used sparingly, hairlines, square corners, mono metadata.
+     Content, structure, covers, modal, voice widget unchanged.
+     ====================================================================== */
+  :root{
+    --paper:#F2F2EF; --surface:#FFFFFF; --surface-2:#ECECE8; --ink:#111111;
+    --ink-soft:#2B2B28; --muted-ink:#5C5C57; --hairline:#D8D9D4;
+    --signal:#FFC400; --accent-ink:#7A5800; --header-bg:rgba(242,242,239,.88);
+    --invert-bg:#111111; --invert-ink:#F2F2F2; --overlay:rgba(17,17,17,.55);
+    --ease:cubic-bezier(0.16,1,0.3,1);
+    /* remap legacy tokens so every hsl(var(--…)) rule follows the theme */
+    --background:60 9% 94%; --background-light:60 8% 90%; --background-dark:60 9% 92%;
+    --foreground:0 0% 7%; --card:0 0% 100%; --card-hover:60 8% 92%;
+    --border:70 5% 84%; --border-subtle:70 5% 84%;
+    --primary:46 100% 50%; --primary-hover:46 100% 44%; --primary-glow:rgba(255,196,0,.25);
+    --secondary:0 0% 38%; --muted:60 8% 90%; --muted-foreground:60 4% 36%;
+    --radius-sm:2px; --radius-md:3px; --radius-lg:4px;
+  }
+  [data-theme="dark"]{
+    --paper:#0A0A0A; --surface:#141414; --surface-2:#1C1C1C; --ink:#F2F2F2;
+    --ink-soft:#D8D8D8; --muted-ink:#A3A39D; --hairline:#2A2A2A;
+    --accent-ink:#FFC400; --header-bg:rgba(10,10,10,.88);
+    --invert-bg:#F2F2F2; --invert-ink:#0A0A0A; --overlay:rgba(0,0,0,.75);
+    --background:0 0% 4%; --background-light:0 0% 11%; --background-dark:0 0% 6%;
+    --foreground:0 0% 95%; --card:0 0% 8%; --card-hover:0 0% 12%;
+    --border:0 0% 16%; --border-subtle:0 0% 16%;
+    --secondary:0 0% 64%; --muted:0 0% 11%; --muted-foreground:60 4% 64%;
+  }
+  html{background:var(--paper);color:var(--ink)}
+  body{background:var(--paper);color:var(--ink);overflow-x:hidden;transition:background-color .45s var(--ease),color .45s var(--ease)}
+  ::selection{background:var(--signal);color:#111}
+  a{color:inherit}
+  .text-primary{color:var(--accent-ink)} .text-secondary{color:var(--muted-ink)}
+  .bg-primary{background:var(--signal)}
+
+  /* ---- preloader / cursor / progress ---- */
+  .preloader-item{background:var(--ink)}
+  .preloader-name-text{color:var(--paper)}
+  .preloader-caption{position:absolute;bottom:9vh;left:50%;transform:translateX(-50%);z-index:11;
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.28em;color:var(--paper);opacity:.75;white-space:nowrap}
+  .preloader-skip{position:absolute;bottom:4.5vh;right:28px;z-index:12;background:none;border:1px solid var(--paper);
+    color:var(--paper);font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;padding:9px 16px;cursor:pointer;border-radius:2px}
+  .preloader-skip:hover{background:var(--signal);border-color:var(--signal);color:#111}
+  #customCursor path{fill:var(--ink);stroke:var(--paper)}
+  #customCursor.is-hovering path{fill:var(--signal)}
+  .scroll-progress-wrap{background:var(--hairline);border-radius:0;width:2px}
+  .scroll-progress-bar{background:var(--signal);border-radius:0}
+
+  /* ---- header / nav ---- */
+  .site-header.is-scrolled{background:var(--header-bg);border-bottom:1px solid var(--hairline);box-shadow:none}
+  .site-logo{color:var(--ink)}
+  .logo-badge{background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:2px}
+  .logo-text{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em}
+  .desktop-nav .nav-link{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted-ink);position:relative}
+  .desktop-nav .nav-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
+    background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .desktop-nav .nav-link:hover,.desktop-nav .nav-link:focus-visible{color:var(--ink)}
+  .desktop-nav .nav-link:hover::after,.desktop-nav .nav-link:focus-visible::after{transform:scaleX(1)}
+  .desktop-nav .nav-cta-btn{background:var(--signal);color:#111;border-radius:2px;font-family:var(--font-mono);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .desktop-nav .nav-cta-btn:hover{background:var(--ink);color:var(--paper)}
+  .theme-toggle{pointer-events:auto;background:none;border:1px solid var(--hairline);color:var(--ink);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;padding:9px 14px;border-radius:2px;cursor:pointer;
+    margin-left:auto;margin-right:14px;transition:border-color .25s,background .25s,color .25s}
+  .theme-toggle:hover{border-color:var(--ink)}
+  .desktop-nav{margin-left:auto} .desktop-nav + .theme-toggle{margin-left:18px}
+  .burger-btn{background:var(--surface);border:1px solid var(--hairline);border-radius:2px}
+  .burger-line{background:var(--ink)}
+  .menu-overlay{background:var(--overlay)}
+  .menu-drawer{background:var(--paper);border-left:1px solid var(--hairline)}
+  .drawer-circle-bg{background:var(--surface-2)}
+  .drawer-link-btn{color:var(--ink)} .drawer-link-btn:hover{color:var(--accent-ink)}
+  .drawer-footer{border-top:1px solid var(--hairline)} .drawer-footer a{color:var(--ink)}
+  .drawer-label{color:var(--muted-ink);font-family:var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
+  .menu-pill-dot{border-radius:0}
+  .pill-yellow{background:var(--signal)} .pill-blue{background:#2E90FA} .pill-teal{background:#0E9594}
+  .pill-indigo{background:#7C5CFC} .pill-emerald{background:#1a9e4b} .pill-purple{background:#DB2777} .pill-rose{background:#EA580C}
+
+  /* ---- buttons ---- */
+  .btn-custom{border-radius:2px}
+  .btn-custom.btn-primary{background:var(--signal);color:#111;border:1px solid var(--signal)}
+  .btn-custom.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn-bubble{background:var(--ink);border-radius:0}
+  .btn-custom.btn-primary:hover{color:var(--paper)}
+  .btn-custom.btn-outline:hover{color:var(--paper);border-color:var(--ink)}
+  .banner-tertiary-link{color:var(--ink)} .banner-tertiary-link:focus-visible{color:var(--accent-ink)}
+
+  /* ---- hero ---- */
+  .banner-section{color:var(--ink)}
+  #banner-arrow-svg{color:var(--hairline)}
+  .banner-title{text-transform:uppercase;letter-spacing:0}
+  .banner-title .highlight{color:var(--ink);box-shadow:inset 0 -0.32em 0 var(--signal)}
+  .banner-desc{color:var(--muted-ink)} .banner-desc strong{color:var(--ink)}
+  .banner-status-badge{border:1px solid var(--hairline);background:var(--surface);color:var(--muted-ink);
+    border-radius:2px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em}
+  .status-pulse-dot{background:#1a9e4b;box-shadow:none}
+  @keyframes statusPulse{0%{box-shadow:0 0 0 0 rgba(26,158,75,.55)}70%{box-shadow:0 0 0 9px rgba(26,158,75,0)}100%{box-shadow:0 0 0 0 rgba(26,158,75,0)}}
+  .stat-item{border-top:1px solid var(--hairline)}
+  .stat-number,.stat-item h3{color:var(--ink)} .stat-label{color:var(--muted-ink);
+    font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .hero-wireframes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hw{position:absolute;border:1px solid var(--hairline);opacity:.65;animation:hwDrift 26s ease-in-out infinite alternate}
+  .hw-1{width:340px;height:220px;top:12%;right:6%} .hw-2{width:180px;height:180px;top:58%;right:22%;animation-delay:-8s}
+  .hw-3{width:120px;height:120px;top:16%;left:4%;animation-delay:-14s}
+  .hw-4{width:52px;height:52px;top:70%;left:12%;border-color:var(--signal);opacity:.8;animation-delay:-4s}
+  @keyframes hwDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-26px,34px,0)}}
+  html.js .hero-in .banner-title,html.js .hero-in .banner-desc,html.js .hero-in .banner-actions,
+  html.js .hero-in .banner-status-badge,html.js .hero-in .stat-item{animation:heroRise .9s var(--ease) both}
+  html.js .hero-in .banner-desc{animation-delay:.1s} html.js .hero-in .banner-actions{animation-delay:.2s}
+  html.js .hero-in .banner-status-badge{animation-delay:.3s}
+  html.js .hero-in .stat-item:nth-child(1){animation-delay:.25s} html.js .hero-in .stat-item:nth-child(2){animation-delay:.35s}
+  html.js .hero-in .stat-item:nth-child(3){animation-delay:.45s} html.js .hero-in .stat-item:nth-child(4){animation-delay:.55s}
+  @keyframes heroRise{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+  /* ---- section chrome / eyebrows ---- */
+  .section-title-text{color:var(--ink);text-transform:uppercase}
+  .section-flower-svg path{fill:var(--signal)}
+  .chapter-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.26em;color:var(--muted-ink);
+    text-transform:uppercase;margin-right:4px}
+  .chapter-eyebrow::before{content:"";display:inline-block;width:7px;height:7px;background:var(--signal);margin-right:10px}
+
+  /* ---- about / workflow / pipeline ---- */
+  .about-lead-quote{color:var(--ink);border-bottom:1px solid var(--hairline)}
+  .about-huge-name{color:var(--ink)} .about-huge-name span{color:var(--accent-ink)}
+  .about-text-content{color:var(--ink-soft)} .about-text-content strong{color:var(--ink)}
+  .scrub-word{transition:color .25s linear}
+  .pipeline-svg{display:block;width:100%;height:44px;margin:8px 0 18px}
+  .pipeline-track{stroke:var(--hairline);stroke-width:1}
+  .pipeline-line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:980;stroke-dashoffset:980;transition:stroke-dashoffset 1.6s var(--ease)}
+  .pipeline-svg.is-drawn .pipeline-line{stroke-dashoffset:0}
+  .pipeline-nodes rect{fill:var(--paper);stroke:var(--ink)}
+  .pipeline-packet{fill:var(--signal);opacity:0}
+  .pipeline-svg.is-drawn .pipeline-packet{opacity:1;animation:packetTravel 5.5s linear infinite}
+  .pipeline-svg.is-drawn .p2{animation-delay:-1.85s}.pipeline-svg.is-drawn .p3{animation-delay:-3.7s}
+  @keyframes packetTravel{from{transform:translateX(6px)}to{transform:translateX(982px)}}
+  @media (max-width:768px){.pipeline-svg{display:none}}
+  .workflow-card{background:var(--surface);border:1px solid var(--hairline);border-radius:3px;box-shadow:none}
+  .workflow-card:hover{border-color:var(--ink);transform:translateY(-3px)}
+  .workflow-step{font-family:var(--font-mono);letter-spacing:.22em;color:var(--accent-ink)}
+  .workflow-title{color:var(--ink)} .workflow-desc{color:var(--muted-ink)}
+
+  /* ---- stack badges: hairline mono tags ---- */
+  .stack-category-row{border-bottom:1px solid var(--hairline)}
+  .stack-category-name{color:var(--muted-ink)} .stack-category-row:hover .stack-category-name{color:var(--ink)}
+  .stack-badge{background:transparent;border:1px solid var(--hairline);border-radius:2px;min-height:40px;padding:8px 13px}
+  .stack-badge:hover{transform:translateY(-2px);border-color:var(--ink);background:var(--surface)}
+  .stack-badge span{color:var(--ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.02em}
+
+  /* ---- experience rows: hover inversion ---- */
+  .experience-item{border-bottom:1px solid var(--hairline);padding-left:14px;padding-right:14px;margin:0 -14px;
+    transition:background-color .35s var(--ease),color .35s var(--ease)}
+  .exp-company{color:var(--accent-ink);font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+  .exp-role{color:var(--ink)} .exp-meta{color:var(--muted-ink);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em}
+  .exp-details{color:var(--muted-ink)}
+  @media (hover:hover){
+    .experience-item:hover{background:var(--invert-bg)}
+    .experience-item:hover .exp-role{color:var(--invert-ink)}
+    .experience-item:hover .exp-details,.experience-item:hover .exp-meta{color:var(--invert-ink);opacity:.78}
+    .experience-item:hover .exp-company{color:var(--signal)}
+  }
+
+  /* ---- projects: per-project accent, sibling dim ---- */
+  .project-row{border-bottom:1px solid var(--hairline);transition:opacity .4s var(--ease)}
+  .project-num{color:var(--muted-ink);font-family:var(--font-mono)}
+  .project-title{color:var(--ink);text-transform:uppercase;transition:color .3s var(--ease)}
+  .project-title{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor}
+  .project-tech-tags{color:var(--muted-ink);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em}
+  .project-tech-dot{background:var(--hairline)}
+  .project-arrow-icon{transition:transform .35s var(--ease),color .3s}
+  .project-row[data-preview="preview-pulsegrid"]{--accent:#1D6FD1}.project-row[data-preview="preview-dspd"]{--accent:#6D4BD8}
+  .project-row[data-preview="preview-autismlens"]{--accent:#0B7C7B}.project-row[data-preview="preview-energy"]{--accent:#B45309}
+  .project-row[data-preview="preview-rag"]{--accent:#C2185B}.project-row[data-preview="preview-edu360"]{--accent:#0E7490}
+  .project-row[data-preview="preview-footcv"]{--accent:#C2410C}
+  [data-theme="dark"] .project-row[data-preview="preview-pulsegrid"]{--accent:#5EA8FA}[data-theme="dark"] .project-row[data-preview="preview-dspd"]{--accent:#9D85FF}
+  [data-theme="dark"] .project-row[data-preview="preview-autismlens"]{--accent:#2DD4BF}[data-theme="dark"] .project-row[data-preview="preview-energy"]{--accent:#F5A524}
+  [data-theme="dark"] .project-row[data-preview="preview-rag"]{--accent:#F472B6}[data-theme="dark"] .project-row[data-preview="preview-edu360"]{--accent:#22D3EE}
+  [data-theme="dark"] .project-row[data-preview="preview-footcv"]{--accent:#FB923C}
+  @media (hover:hover){
+    .projects-container.has-hover .project-row{opacity:.32}
+    .projects-container.has-hover .project-row.is-hovered{opacity:1}
+    .project-row:hover .project-title,.project-row:focus-visible .project-title{color:var(--accent)}
+    .project-row:hover .project-num{color:var(--accent)}
+    .project-row:hover .project-arrow-icon{transform:translate(5px,-5px);color:var(--accent)}
+  }
+  .floating-project-preview{border:1px solid var(--hairline);border-radius:3px;box-shadow:none}
+  .project-mobile-thumb{border:1px solid var(--hairline);border-radius:3px}
+
+  /* ---- modal ---- */
+  .case-study-modal{background:var(--overlay)}
+  .case-modal-box{background:var(--paper);border:1px solid var(--hairline);border-radius:4px;color:var(--ink-soft);box-shadow:none}
+  .modal-close-btn{background:var(--surface);border:1px solid var(--hairline);color:var(--ink);border-radius:2px}
+  .modal-close-btn:hover,.modal-close-btn:focus-visible{background:var(--signal);border-color:var(--signal);color:#111}
+  #caseModalContent a{color:var(--accent-ink)}
+  .repo-stats-badge{background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink);border-radius:2px}
+
+  /* ---- community / certs ---- */
+  .community-card{background:var(--surface);border:1px solid var(--hairline);border-radius:3px;box-shadow:none;
+    transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+  .comm-tag{color:var(--accent-ink);background:transparent;border:1px solid var(--hairline);border-radius:2px;
+    font-family:var(--font-mono);letter-spacing:.16em;text-transform:uppercase;font-size:10px}
+  .comm-title{color:var(--ink)} .comm-desc{color:var(--muted-ink)}
+  .card-footer-action{border-top:1px solid var(--hairline)}
+  .cert-status-badge{color:var(--accent-ink);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em}
+  @media (hover:hover){
+    .community-card:hover{background:var(--invert-bg);transform:translateY(-3px)}
+    .community-card:hover .comm-title{color:var(--invert-ink)}
+    .community-card:hover .comm-desc{color:var(--invert-ink);opacity:.78}
+    .community-card:hover .comm-tag{color:var(--signal);border-color:var(--signal)}
+    .community-card:hover .cert-status-badge{color:var(--signal)}
+  }
+
+  /* ---- contact / footer ---- */
+  .contact-footer-section{border-top:1px solid var(--hairline)}
+  .contact-prompt{color:var(--muted-ink);font-family:var(--font-mono);letter-spacing:.08em}
+  .contact-giant-email{color:var(--ink);text-transform:uppercase}
+  .contact-giant-email:hover{color:var(--accent-ink)}
+  .social-pill{background:transparent;border:1px solid var(--hairline);border-radius:2px;color:var(--ink);
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em}
+  .social-pill:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .footer-attribution-wrap{color:var(--muted-ink)} .footer-attribution-wrap a{color:var(--ink)}
+  .footer-controls{margin:26px 0 6px}
+  .pause-anim-btn{background:none;border:1px solid var(--hairline);color:var(--muted-ink);font-family:var(--font-mono);
+    font-size:10px;letter-spacing:.22em;padding:9px 15px;border-radius:2px;cursor:pointer}
+  .pause-anim-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+  /* ---- voice widget ---- */
+  .voice-circle-btn{background:var(--ink);border:2px solid var(--signal);box-shadow:none}
+  .voice-circle-btn:hover{box-shadow:none;transform:scale(1.07)}
+  .voice-circle-live-dot{background:#1a9e4b;border-color:var(--paper)}
+  .voice-popup-card{background:var(--paper);border:1px solid var(--hairline);border-radius:4px;box-shadow:none;color:var(--ink)}
+  .popup-header{border-bottom:1px solid var(--hairline)}
+  .popup-agent-avatar{background:var(--surface-2);border:1.5px solid var(--signal);border-radius:2px}
+  .popup-agent-name{color:var(--ink)} .popup-agent-status{color:var(--muted-ink)}
+  .popup-close-btn{color:var(--muted-ink)} .popup-close-btn:hover{color:var(--ink)}
+  .popup-title{color:var(--ink)} .popup-subtitle{color:var(--muted-ink)}
+  .voice-wave-bar{background:var(--signal)}
+  .popup-status-text{color:var(--muted-ink);font-family:var(--font-mono);font-size:11px}
+  .popup-call-btn{background:var(--signal);color:#111;border-radius:2px}
+  .popup-call-btn:hover{background:var(--ink);color:var(--paper)}
+  .popup-call-btn.is-in-call{background:#DC2626;color:#fff}
+  .query-chip{background:transparent;border:1px solid var(--hairline);border-radius:2px;color:var(--muted-ink);font-family:var(--font-mono)}
+  .query-chip:hover{border-color:var(--ink);color:var(--ink)}
+
+  /* ---- chapter rail ---- */
+  .chapter-rail{display:none}
+  @media (min-width:1100px){
+    .chapter-rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:60;
+      display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+    .rail-counter{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--ink)}
+    .rail-ticks{display:flex;flex-direction:column;gap:9px;pointer-events:auto}
+    .rail-tick{width:14px;height:1px;background:var(--hairline);border:none;padding:5px 0;background-clip:content-box;cursor:pointer;transition:all .3s var(--ease)}
+    .rail-tick.is-active{width:26px;background-color:var(--signal)}
+    .rail-label{writing-mode:vertical-rl;font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;color:var(--muted-ink);text-transform:uppercase}
+    .container{padding-left:56px;padding-right:56px}
+  }
+  @media (min-width:1600px){.container{padding-left:24px;padding-right:24px}}
+
+  /* ---- rotating talk badge ---- */
+  .talk-badge{position:fixed;left:24px;bottom:24px;z-index:70;width:104px;height:104px;border-radius:50%;
+    background:var(--signal);color:#111;display:flex;align-items:center;justify-content:center;text-decoration:none;
+    border:1px solid #111}
+  .talk-badge svg{position:absolute;inset:4px;animation:talkSpin 14s linear infinite}
+  .talk-badge text{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2.6px;fill:#111;font-weight:700}
+  .talk-badge-arrow{font-size:22px;line-height:1}
+  .talk-badge:hover svg{animation-play-state:paused}
+  @keyframes talkSpin{to{transform:rotate(360deg)}}
+  @media (max-width:768px){.talk-badge{width:72px;height:72px;left:14px;bottom:14px}.talk-badge text{font-size:11px}}
+
+  /* ---- scroll reveals (JS-gated: no-JS stays visible) ---- */
+  html.js .reveal{opacity:0;transform:translateY(30px);filter:blur(5px);
+    transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease);transition-delay:var(--rd,0s)}
+  html.js .reveal.is-in{opacity:1;transform:none;filter:none}
+  html.js section.chapter-settle{animation:chapterSettle .7s var(--ease)}
+  @keyframes chapterSettle{from{transform:scale(.985);opacity:.55}to{transform:scale(1);opacity:1}}
+
+  /* ---- pause + reduced motion ---- */
+  html.anim-paused *,html.anim-paused *::before,html.anim-paused *::after{
+    animation-play-state:paused !important;transition:none !important}
+  html.anim-paused .reveal{opacity:1 !important;transform:none !important;filter:none !important}
+  html.anim-paused .scrub-word{color:inherit !important}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none;filter:none}
+    .talk-badge svg,.hw,.pipeline-packet{animation:none !important}
+    .pipeline-line{stroke-dashoffset:0}
+  }
+  </style>
 </head>
 <body>
 
@@ -1724,6 +2018,8 @@
     <div class="preloader-item"></div>
     <div class="preloader-item"></div>
 
+    <p class="preloader-caption" aria-hidden="true">01 — RAW DATA &rarr; 02 — MODELS &rarr; 03 — IMPACT</p>
+    <button type="button" class="preloader-skip" id="preloaderSkip">SKIP &rarr;</button>
     <p class="preloader-name-text">
       <span>T</span>
       <span>A</span>
@@ -1779,6 +2075,8 @@
       <a href="gallery.html" class="nav-link">Gallery</a>
       <a href="#contact" class="nav-cta-btn">Contact</a>
     </nav>
+
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme">DARK</button>
 
     <!-- Mobile Hamburger Button -->
     <button class="burger-btn" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="menuDrawer">
@@ -1838,7 +2136,7 @@
           </button>
         </li>
         <li>
-          <a href="gallery.html" class="drawer-link-btn" style="text-decoration:none; color:#00F050; border-color:rgba(0,240,80,0.3);">
+          <a href="gallery.html" class="drawer-link-btn" style="text-decoration:none; color:var(--accent-ink); border-color:rgba(255,196,0,0.3);">
             <span class="menu-pill-dot pill-yellow"></span>
             08. Experience Gallery ↗
           </a>
@@ -1880,10 +2178,11 @@
        HERO BANNER SECTION
        ========================================================================== -->
   <section class="banner-section" id="banner">
+    <div class="hero-wireframes" aria-hidden="true"><span class="hw hw-1"></span><span class="hw hw-2"></span><span class="hw hw-3"></span><span class="hw hw-4"></span></div>
     <!-- Animated Chevron Wireframe -->
     <svg id="banner-arrow-svg" width="376" height="111" viewBox="0 0 376 111" fill="transparent" xmlns="http://www.w3.org/2000/svg">
-      <path class="svg-arrow svg-arrow-1" d="M1 1V39.9286L188 110V70.6822L1 1Z" stroke="#333333" stroke-width="1.5" />
-      <path class="svg-arrow svg-arrow-2" d="M375 1V39.9286L188 110V70.6822L375 1Z" stroke="#333333" stroke-width="1.5" />
+      <path class="svg-arrow svg-arrow-1" d="M1 1V39.9286L188 110V70.6822L1 1Z" stroke="currentColor" stroke-width="1.5" />
+      <path class="svg-arrow svg-arrow-2" d="M375 1V39.9286L188 110V70.6822L375 1Z" stroke="currentColor" stroke-width="1.5" />
     </svg>
 
     <div class="container">
@@ -1976,6 +2275,15 @@
         </div>
       </div>
 
+      <!-- Animated pipeline: INGEST -> CURATE -> SERVE -> VALIDATE -->
+      <svg class="pipeline-svg" id="pipelineSvg" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true">
+        <line class="pipeline-track" x1="10" y1="22" x2="990" y2="22"/>
+        <line class="pipeline-line" id="pipelineLine" x1="10" y1="22" x2="990" y2="22"/>
+        <g class="pipeline-nodes"><rect x="6" y="18" width="8" height="8"/><rect x="330" y="18" width="8" height="8"/><rect x="658" y="18" width="8" height="8"/><rect x="986" y="18" width="8" height="8"/></g>
+        <rect class="pipeline-packet p1" width="9" height="9" x="0" y="17.5"/>
+        <rect class="pipeline-packet p2" width="9" height="9" x="0" y="17.5"/>
+        <rect class="pipeline-packet p3" width="9" height="9" x="0" y="17.5"/>
+      </svg>
       <!-- 4-Stage AI Lifecycle Cards -->
       <div class="workflow-grid">
         <div class="workflow-card">
@@ -2432,7 +2740,7 @@
           <h2 class="section-title-text">Events &amp; Communities</h2>
         </div>
 
-        <a href="gallery.html" class="btn-custom btn-outline" style="height: 44px; padding: 0 20px; font-size: 14px; border-color: rgba(0, 240, 80, 0.4); color: #00F050;">
+        <a href="gallery.html" class="btn-custom btn-outline" style="height: 44px; padding: 0 20px; font-size: 14px; border-color: rgba(255, 196, 0, 0.4); color: var(--accent-ink);">
           <span class="btn-bubble"></span>
           <span>View Experience Gallery ➔</span>
         </a>
@@ -2491,10 +2799,10 @@
       </div>
 
       <!-- Credly Feature Banner (Issue 21 Fix: Single consolidated CTA) -->
-      <div style="background: linear-gradient(135deg, #13241b 0%, #111a24 100%); border: 1px solid rgba(0, 240, 80, 0.4); border-radius: 12px; padding: 28px 32px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 10px 30px rgba(0, 240, 80, 0.08);">
+      <div style="background: var(--surface); border: 1px solid var(--hairline); border-left: 3px solid #FFC400; border-radius: 3px; padding: 28px 32px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; ">
         <div>
-          <span class="comm-tag" style="background: rgba(0, 240, 80, 0.15); border-color: hsl(var(--primary));">Official Credly Verified</span>
-          <h3 style="font-family: var(--font-anton); font-size: 24px; color: #ffffff; margin-top: 4px; margin-bottom: 6px; letter-spacing: 0.5px;">
+          <span class="comm-tag" style="background: rgba(255, 196, 0, 0.15); border-color: hsl(var(--primary));">Official Credly Verified</span>
+          <h3 style="font-family: var(--font-anton); font-size: 24px; color: var(--ink); margin-top: 4px; margin-bottom: 6px; letter-spacing: 0.5px;">
             Google AI Essentials &amp; Verified Digital Badges
           </h3>
           <p style="font-size: 14px; color: hsl(var(--muted-foreground)); max-width: 620px; line-height: 1.5;">
@@ -2592,6 +2900,7 @@
         </a>
       </div>
 
+      <p class="footer-controls"><button type="button" class="pause-anim-btn" id="pauseAnimBtn" aria-pressed="false">PAUSE ANIMATIONS</button></p>
       <div class="footer-attribution-wrap">
         <p>
           Design &amp; animation system adapted with inspiration from <a href="https://github.com/Tajmirul/portfolio-2.0" target="_blank" rel="noopener noreferrer">Tajmirul Islam's Portfolio 2.0</a> (<a href="https://tajmirul.site" target="_blank" rel="noopener noreferrer">tajmirul.site</a>).
@@ -2668,6 +2977,20 @@
     </div>
   </div>
 
+  <!-- Chapter rail (desktop) + rotating talk badge -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Page chapters">
+    <span class="rail-counter" id="railCounter">000</span>
+    <span class="rail-ticks" id="railTicks"></span>
+    <span class="rail-label" id="railLabel">HOME</span>
+  </nav>
+  <a href="#contact" class="talk-badge" aria-label="Let's talk — go to contact section">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="talkBadgeCircle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+      <text><textPath href="#talkBadgeCircle">LET'S TALK &#8226; LET'S TALK &#8226; LET'S TALK &#8226;</textPath></text>
+    </svg>
+    <span class="talk-badge-arrow" aria-hidden="true">&#8599;</span>
+  </a>
+
   <!-- ==========================================================================
        SCRIPTS & ANIMATION ENGINES
        ========================================================================== -->
@@ -2692,7 +3015,7 @@
         pre.style.pointerEvents = 'none';
         setTimeout(() => { pre.style.display = 'none'; }, 400);
       }
-    }, 3500);
+    }, 1600);
 
     /* ================= 1. PRELOADER ANIMATION (Tajmirul Style) ================= */
     window.addEventListener('DOMContentLoaded', () => {
@@ -2700,14 +3023,14 @@
 
       tl.to('.preloader-name-text span', {
         y: 0,
-        stagger: 0.08,
-        duration: 0.4
+        stagger: 0.04,
+        duration: 0.3
       })
       .to('.preloader-item', {
-        delay: 0.6,
+        delay: 0.25,
         y: '100%',
-        duration: 0.6,
-        stagger: 0.08
+        duration: 0.45,
+        stagger: 0.04
       })
       .to('.preloader-name-text span', {
         autoAlpha: 0,
@@ -2780,7 +3103,7 @@
           if (p.x > width) p.x = 0;
 
           const a = p.opacity * (0.6 + 0.4 * Math.sin(time + p.flicker));
-          ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
+          ctx.fillStyle = document.documentElement.getAttribute('data-theme')==='dark' ? `rgba(242,242,242,${a*0.55})` : (p.radius>1.7 ? `rgba(255,196,0,${a*0.8})` : `rgba(17,17,17,${a*0.32})`);
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fill();
@@ -2906,7 +3229,7 @@
              })
              .to('#banner-arrow-svg', {
                duration: 0.6,
-               fill: 'rgba(255,255,255,0.03)'
+               fill: 'rgba(128,128,128,0.05)'
              })
              .to('#banner-arrow-svg', {
                duration: 1.2,
@@ -2966,14 +3289,14 @@
         tag: "DATA ENGINEERING · MEDALLION LAKEHOUSE · OPEN SOURCE",
         image: "img/projects/covers/pulsegrid-cover-light.jpg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             <strong>PulseGrid</strong> is a mini enterprise data platform in pure Python (stdlib + SQLite, zero installs) that runs the full data lifecycle for financial-institution data — streaming ingestion, mastering, quality gating and distribution — against clearly labelled <strong>synthetic</strong> market data with real feed failure modes injected: duplicates, out-of-order and late events, contract violations and mid-stream schema evolution.
           </p>
-          <div style="background:#1c1c1c; border-left:3px solid hsl(var(--primary)); padding:16px; margin-bottom:24px; border-radius:4px;">
-            <strong style="color:#ffffff;">Verified local run:</strong> 123,360 synthetic tick deliveries &rarr; 120,000 cleansed silver records, 2,400 duplicates deduplicated, 960 contract-violating records quarantined with reasons, 9,032 one-minute OHLCV windows in 13.6s. A full batch re-run loaded 0 records (exactly-once), and 200 late ticks were accepted via watermarking.
+          <div style="background:var(--surface-2); border-left:3px solid hsl(var(--primary)); padding:16px; margin-bottom:24px; border-radius:4px;">
+            <strong style="color:var(--ink);">Verified local run:</strong> 123,360 synthetic tick deliveries &rarr; 120,000 cleansed silver records, 2,400 duplicates deduplicated, 960 contract-violating records quarantined with reasons, 9,032 one-minute OHLCV windows in 13.6s. A full batch re-run loaded 0 records (exactly-once), and 200 late ticks were accepted via watermarking.
           </div>
-          <h4 style="font-family:var(--font-anton); font-size:20px; color:#ffffff; margin-bottom:12px; text-transform:uppercase;">Architecture</h4>
-          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <h4 style="font-family:var(--font-anton); font-size:20px; color:var(--ink); margin-bottom:12px; text-transform:uppercase;">Architecture</h4>
+          <ul style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li><strong>Bronze:</strong> append-only raw landing, SHA-256 content-hash keys, schema-on-read payloads — replayable and idempotent.</li>
             <li><strong>Silver:</strong> declarative data contracts, deduplication, watermark + allowed lateness, dead-letter quarantine, whole-batch quality gate.</li>
             <li><strong>Mastering:</strong> SCD Type 2 institution dimension driven by CDC change events, with stale-event quarantine.</li>
@@ -2981,7 +3304,7 @@
             <li><strong>Lineage &amp; serving:</strong> queryable run manifests plus a REST API exposing OHLCV, institutions, exposure, quality, quarantine and lineage.</li>
           </ul>
           <p style="font-size:15px; margin-bottom:24px;">
-            <a href="https://github.com/sultanofficial717/pulsegrid-data-fabric-v2" target="_blank" rel="noopener noreferrer" style="color:#00F050; font-weight:600;">View PulseGrid on GitHub &nearr;</a>
+            <a href="https://github.com/sultanofficial717/pulsegrid-data-fabric-v2" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink); font-weight:600;">View PulseGrid on GitHub &nearr;</a>
           </p>
         `
       },
@@ -2990,14 +3313,14 @@
         tag: "CRYPTOGRAPHY · FIT 2026",
         image: "img/projects/covers/dspd-cover-dark.jpg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             <strong>Device-Bound Stateless Password Derivation (DSPD)</strong> is a cryptographic scheme co-authored with Adil Khan that binds master secrets to physical host characteristics using <code>Argon2id</code> and <code>HKDF-SHA256</code>, formulated under the Random Oracle Model.
           </p>
-          <div style="background:#1c1c1c; border-left:3px solid hsl(var(--primary)); padding:16px; margin-bottom:24px; border-radius:4px;">
-            <strong style="color:#ffffff;">Publication:</strong> Presented at the 23rd International Conference on Frontiers of Information Technology (FIT 2026), Islamabad, co-authored with Adil Khan. During development I identified and resolved a critical domain-separation vulnerability in HKDF input-keying-material, re-deriving the security bounds.
+          <div style="background:var(--surface-2); border-left:3px solid hsl(var(--primary)); padding:16px; margin-bottom:24px; border-radius:4px;">
+            <strong style="color:var(--ink);">Publication:</strong> Presented at the 23rd International Conference on Frontiers of Information Technology (FIT 2026), Islamabad, co-authored with Adil Khan. During development I identified and resolved a critical domain-separation vulnerability in HKDF input-keying-material, re-deriving the security bounds.
           </div>
-          <h4 style="font-family:var(--font-anton); font-size:20px; color:#ffffff; margin-bottom:12px; text-transform:uppercase;">Technical Architecture</h4>
-          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <h4 style="font-family:var(--font-anton); font-size:20px; color:var(--ink); margin-bottom:12px; text-transform:uppercase;">Technical Architecture</h4>
+          <ul style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li>Zero central database storage: stateless regeneration on demand.</li>
             <li>Memory-hard password hashing via Argon2id defending against ASIC/GPU parallel attacks.</li>
             <li>Companion benchmarking library authored and published to PyPI (<code>pip install dspd</code>).</li>
@@ -3009,11 +3332,11 @@
         tag: "FINAL YEAR PROJECT I · BAHRIA UNIVERSITY",
         image: "img/projects/covers/autismlens-cover-light.jpg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             Supervised by <strong>Dr. Faryal Nosheen</strong> at Bahria University, AutismLens is an ongoing FYP-I multimodal AI pipeline built by Talha Rehman and Abdul Rehman to automate the interpretation of autism screening instruments (such as Vineland-3 and CARS-2).
           </p>
-          <h4 style="font-family:var(--font-anton); font-size:20px; color:#ffffff; margin-bottom:12px; text-transform:uppercase;">5-Stage Pipeline</h4>
-          <ol style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <h4 style="font-family:var(--font-anton); font-size:20px; color:var(--ink); margin-bottom:12px; text-transform:uppercase;">5-Stage Pipeline</h4>
+          <ol style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li><strong>L1 Ingestion:</strong> Form photos, scanned PDFs, digital clinical reports.</li>
             <li><strong>L2 Vision Processing:</strong> OpenCV contour extraction and Tesseract OCR converting marked bubbles into normalized vectors.</li>
             <li><strong>L3 Semantic Retrieval:</strong> DSM-5 scoring criteria embedded using Sentence-BERT inside ChromaDB.</li>
@@ -3027,10 +3350,10 @@
         tag: "RESEARCH PIPELINE · FAST-NUCES DATA INSIGHTS LAB",
         image: "img/projects/covers/brazil-energy-forecasting-cover-dark.jpg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             At the <strong>FAST-NUCES DataInsight Lab</strong> (Aug 2026 – Present), engineered an end-to-end data pipeline analyzing ~30K curated articles (deduplicated and filtered from ~490K raw Portuguese scraped documents) to predict the spread between Marginal Operating Cost (CMO) and Settlement Price for Differences (PLD) in the Brazilian electricity market over a 45-day window.
           </p>
-          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <ul style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li>GPU-accelerated NLLB-200 &amp; Argos Translate for multi-document translation.</li>
             <li>Gemini zero-shot topic labeling across 12 climatic and hydrological categories (flood, drought, El Niño).</li>
             <li>FinBERT financial sentiment scoring and Elastic Net price spread regression.</li>
@@ -3042,10 +3365,10 @@
         tag: "RESEARCH ASSISTANTSHIP · CRADLE LABS",
         image: "img/projects/thumbnail/multimodal-rag.svg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             At <strong>Cradle Lab</strong> (Jul–Sep 2025), investigated cross-modal document ingestion and retrieval to ground language models in visually dense multi-column PDFs, tables, charts, and technical diagrams.
           </p>
-          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <ul style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li>Surveyed 30+ peer-reviewed multimodal RAG papers to construct taxonomy and benchmark baselines.</li>
             <li>Co-authored a manuscript in preparation, owning experiment design and results analysis.</li>
             <li>Benchmarked dense visual token retrieval models including ColPali and hybrid sparse-dense indexes.</li>
@@ -3057,10 +3380,10 @@
         tag: "VECTOR SEARCH & FULL-STACK AI",
         image: "img/projects/thumbnail/edu360.svg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             Developed a semantic talent and scholarship matching engine pairing university students with global funding opportunities, grants, and research programs.
           </p>
-          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <ul style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li>Built with <strong>FastAPI</strong>, <strong>Sentence-BERT</strong>, and local <strong>ChromaDB</strong> vector database.</li>
             <li>Responsive frontend built in <strong>Next.js</strong> and <strong>TypeScript</strong>.</li>
             <li>Cosine similarity ranking across student academic profiles and international criteria.</li>
@@ -3072,10 +3395,10 @@
         tag: "AI RESEARCH INTERNSHIP · CEAI",
         image: "img/projects/thumbnail/medical-foot-cv.svg",
         content: `
-          <p style="font-size:16px; color:#d1d5db; margin-bottom:20px; line-height:1.7;">
+          <p style="font-size:16px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;">
             At the <strong>Center of Excellence in Artificial Intelligence (CoEAI)</strong> (Sep–Dec 2024), built computer vision data pipelines for medical foot image diagnosis and pathology screening.
           </p>
-          <ul style="padding-left:20px; color:#9ca3af; line-height:1.8; margin-bottom:24px;">
+          <ul style="padding-left:20px; color:var(--muted-ink); line-height:1.8; margin-bottom:24px;">
             <li>Preprocessed and validated 5000+ clinical foot images.</li>
             <li>OpenCV contour normalization, background thresholding, and contrast augmentation.</li>
             <li>Established standardized dataset annotation protocols supporting iterative deep model training.</li>
@@ -3090,10 +3413,10 @@
 
       caseModalContent.innerHTML = `
         <span class="comm-tag" style="margin-bottom:12px;">${data.tag}</span>
-        <h3 style="font-family:var(--font-anton); font-size:clamp(26px, 4vw, 36px); text-transform:uppercase; color:#ffffff; margin-bottom:20px; line-height:1.1;">
+        <h3 style="font-family:var(--font-anton); font-size:clamp(26px, 4vw, 36px); text-transform:uppercase; color:var(--ink); margin-bottom:20px; line-height:1.1;">
           ${data.title}
         </h3>
-        <img src="${data.image}" style="width:100%; max-height:300px; object-fit:cover; border-radius:8px; border:1px solid #333; margin-bottom:24px;" alt="${data.title}">
+        <img src="${data.image}" style="width:100%; max-height:300px; object-fit:cover; border-radius:3px; border:1px solid var(--hairline); margin-bottom:24px;" alt="${data.title}">
         ${data.content}
       `;
 
@@ -3625,6 +3948,174 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
       }
     }
 
+  </script>
+
+  <script id="waleed-js">
+  (function(){
+    'use strict';
+    var root=document.documentElement;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused=false;
+
+    /* ---- theme toggle ---- */
+    var toggle=document.getElementById('themeToggle');
+    function syncToggle(){ if(toggle) toggle.textContent = root.getAttribute('data-theme')==='dark' ? 'LIGHT' : 'DARK'; }
+    syncToggle();
+    if(toggle) toggle.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('talha-portfolio-theme',next);}catch(e){}
+      syncToggle();
+    });
+
+    /* ---- pause animations ---- */
+    var pauseBtn=document.getElementById('pauseAnimBtn');
+    if(pauseBtn) pauseBtn.addEventListener('click',function(){
+      paused=!paused; root.classList.toggle('anim-paused',paused);
+      pauseBtn.textContent=paused?'RESUME ANIMATIONS':'PAUSE ANIMATIONS';
+      pauseBtn.setAttribute('aria-pressed',String(paused));
+    });
+
+    /* ---- loader skip + hero entrance ---- */
+    function dismissLoader(){
+      var pre=document.getElementById('preloader');
+      if(pre){pre.style.opacity='0';pre.style.pointerEvents='none';
+        setTimeout(function(){pre.style.display='none';},350);}
+      var hero=document.getElementById('banner'); if(hero) hero.classList.add('hero-in');
+    }
+    var skip=document.getElementById('preloaderSkip');
+    if(skip) skip.addEventListener('click',dismissLoader);
+    var preEl=document.getElementById('preloader');
+    if(preEl) preEl.addEventListener('click',function(e){ if(e.target===preEl||e.target.classList.contains('preloader-item')) dismissLoader(); });
+    setTimeout(function(){ var h=document.getElementById('banner'); if(h) h.classList.add('hero-in'); }, reduced?0:1150);
+
+    /* ---- chapter eyebrows ---- */
+    var chapters=[['about','01 — ABOUT'],['stack','02 — STACK'],['experience','03 — EXPERIENCE'],
+      ['projects','04 — PROJECTS'],['community','05 — COMMUNITY'],['certifications','06 — CERTIFICATIONS']];
+    chapters.forEach(function(c){
+      var sec=document.getElementById(c[0]); if(!sec) return;
+      var wrap=sec.querySelector('.section-title-wrap'); if(!wrap||wrap.querySelector('.chapter-eyebrow')) return;
+      var eb=document.createElement('span'); eb.className='chapter-eyebrow'; eb.textContent=c[1];
+      wrap.insertBefore(eb,wrap.firstChild);
+    });
+
+    /* ---- chapter rail: ticks, counter, active label ---- */
+    var railSections=[['banner','HOME'],['about','ABOUT'],['stack','STACK'],['experience','EXPERIENCE'],
+      ['projects','PROJECTS'],['community','COMMUNITY'],['certifications','CERTIFICATIONS'],['contact','CONTACT']];
+    var ticksWrap=document.getElementById('railTicks'), counter=document.getElementById('railCounter'),
+        railLabel=document.getElementById('railLabel'), tickEls=[];
+    if(ticksWrap){
+      railSections.forEach(function(rs){
+        var b=document.createElement('button'); b.type='button'; b.className='rail-tick';
+        b.setAttribute('aria-label','Go to '+rs[1].toLowerCase()+' section');
+        b.addEventListener('click',function(){ var t=document.getElementById(rs[0]);
+          if(t) t.scrollIntoView({behavior:reduced?'auto':'smooth'}); });
+        ticksWrap.appendChild(b); tickEls.push(b);
+      });
+    }
+    var ticking=false;
+    function onScroll(){
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        var max=document.documentElement.scrollHeight-window.innerHeight;
+        var pct=max>0?Math.min(100,Math.max(0,Math.round(window.scrollY/max*100))):0;
+        if(counter) counter.textContent=('00'+pct).slice(-3);
+        var pos=window.scrollY+window.innerHeight*0.4, active=0;
+        railSections.forEach(function(rs,i){ var el=document.getElementById(rs[0]);
+          if(el && el.offsetTop<=pos) active=i; });
+        tickEls.forEach(function(t,i){ t.classList.toggle('is-active',i===active); });
+        if(railLabel) railLabel.textContent=railSections[active][1];
+        scrubUpdate();
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+
+    /* ---- scroll reveals (staggered, once) ---- */
+    var revealSel='.section-title-wrap,.about-lead-quote,.workflow-card,.stack-category-row,.experience-item,'+
+      '.project-row,.community-card,.stat-item,.contact-giant-email,.social-pill';
+    var revealEls=[].slice.call(document.querySelectorAll(revealSel));
+    if(reduced || !('IntersectionObserver' in window)){
+      revealEls.forEach(function(el){ el.classList.add('reveal','is-in'); });
+    }else{
+      revealEls.forEach(function(el){
+        el.classList.add('reveal');
+        var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList&&c.classList.contains(el.classList[0]);}):[];
+        var idx=Math.max(0,sibs.indexOf(el));
+        el.style.setProperty('--rd',Math.min(idx,6)*0.07+'s');
+      });
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+      revealEls.forEach(function(el){ io.observe(el); });
+      /* safety: never leave anything hidden */
+      setTimeout(function(){ revealEls.forEach(function(el){
+        var r=el.getBoundingClientRect(); if(r.top<window.innerHeight) el.classList.add('is-in'); }); },2500);
+    }
+
+    /* ---- scroll-scrubbed about text (word by word, <strong> preserved) ---- */
+    var scrubWords=[];
+    function splitWords(node){
+      [].slice.call(node.childNodes).forEach(function(child){
+        if(child.nodeType===3){
+          var frag=document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); }
+            else{ var sp=document.createElement('span'); sp.className='scrub-word'; sp.textContent=part;
+              frag.appendChild(sp); scrubWords.push(sp); }
+          });
+          node.replaceChild(frag,child);
+        }else if(child.nodeType===1){ splitWords(child); }
+      });
+    }
+    if(!reduced){
+      document.querySelectorAll('.about-text-content p').forEach(function(p){ splitWords(p); });
+    }
+    function scrubUpdate(){
+      if(!scrubWords.length||paused) return;
+      var first=scrubWords[0], last=scrubWords[scrubWords.length-1];
+      var r1=first.getBoundingClientRect(), r2=last.getBoundingClientRect();
+      var start=window.innerHeight*0.92, end=window.innerHeight*0.35;
+      var prog=(start-r1.top)/Math.max(1,(start-end)+(r2.bottom-r1.top));
+      prog=Math.min(1,Math.max(0,prog));
+      var lit=Math.floor(prog*scrubWords.length);
+      for(var i=0;i<scrubWords.length;i++){
+        scrubWords[i].style.color = i<lit ? 'var(--ink)' : 'var(--muted-ink)';
+      }
+    }
+    onScroll();
+
+    /* ---- project sibling dim ---- */
+    var wrap=document.getElementById('projectsListWrap');
+    if(wrap){
+      wrap.querySelectorAll('.project-row').forEach(function(row){
+        row.addEventListener('mouseenter',function(){ wrap.classList.add('has-hover'); row.classList.add('is-hovered'); });
+        row.addEventListener('mouseleave',function(){ wrap.classList.remove('has-hover'); row.classList.remove('is-hovered'); });
+        row.addEventListener('focus',function(){ wrap.classList.add('has-hover'); row.classList.add('is-hovered'); });
+        row.addEventListener('blur',function(){ wrap.classList.remove('has-hover'); row.classList.remove('is-hovered'); });
+      });
+    }
+
+    /* ---- pipeline draw on view ---- */
+    var pipe=document.getElementById('pipelineSvg');
+    if(pipe && 'IntersectionObserver' in window){
+      var pio=new IntersectionObserver(function(en){
+        en.forEach(function(e){ if(e.isIntersecting){ pipe.classList.add('is-drawn'); pio.disconnect(); } });
+      },{threshold:0.4});
+      pio.observe(pipe);
+    }else if(pipe){ pipe.classList.add('is-drawn'); }
+
+    /* ---- anchor chapter settle ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(){
+        var id=a.getAttribute('href'); if(id.length<2) return;
+        var target=document.querySelector(id); if(!target||reduced||paused) return;
+        setTimeout(function(){ target.classList.remove('chapter-settle');
+          void target.offsetWidth; target.classList.add('chapter-settle'); },650);
+      });
+    });
+  })();
   </script>
 </body>
 </html>
