@@ -1,93 +1,91 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — Page Not Found | Talha Rehman</title>
+  <title>404 — Page Not Found | Talha Rehman · Data &amp; AI Engineer</title>
+  <script>/* talha-theme: apply saved theme before paint (default light paper) */
+  (function(){try{var t=localStorage.getItem('talha-portfolio-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #090d12;
-      --bg-surface: #10161f;
-      --border: #1e293b;
-      --text: #f1f5f9;
-      --text-dim: #94a3b8;
-      --verify: #5eead4;
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style id="waleed-style">
+    :root{
+      --paper:#F2F2EF; --surface:#FFFFFF; --ink:#111111; --muted-ink:#5C5C57;
+      --hairline:#D8D9D4; --signal:#FFC400; --accent-ink:#7A5800;
+      --font-anton:'Anton',sans-serif;
+      --font-sans:'Roboto Flex',-apple-system,BlinkMacSystemFont,sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+      --ease:cubic-bezier(0.16,1,0.3,1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
-      text-align: center;
+    [data-theme="dark"]{
+      --paper:#0A0A0A; --surface:#141414; --ink:#F2F2F2; --muted-ink:#A3A39D;
+      --hairline:#2A2A2A; --accent-ink:#FFC400;
     }
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 48px 32px;
-      max-width: 480px;
-      width: 100%;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-    .code {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--verify);
-      margin-bottom: 12px;
-      letter-spacing: 0.05em;
-    }
-    h1 {
-      font-size: 48px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #fff;
-    }
-    p {
-      color: var(--text-dim);
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--verify);
-      color: #090d12;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .btn:hover {
-      background: #7ef2de;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(94, 234, 212, 0.4);
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);
+      display:flex;align-items:center;justify-content:center;min-height:100vh;
+      padding:24px;text-align:center;overflow-x:hidden;
+      transition:background-color .45s var(--ease),color .45s var(--ease)}
+    .wireframes{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .hw{position:absolute;border:1px solid var(--hairline);opacity:.7;animation:hwDrift 26s ease-in-out infinite alternate}
+    .hw-1{width:320px;height:210px;top:10%;right:7%}
+    .hw-2{width:170px;height:170px;bottom:12%;left:8%;animation-delay:-8s}
+    .hw-3{width:52px;height:52px;top:18%;left:14%;border-color:var(--signal);opacity:.85;animation-delay:-4s}
+    @keyframes hwDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,32px,0)}}
+    .theme-toggle{position:fixed;top:20px;right:20px;z-index:10;background:none;
+      border:1px solid var(--hairline);color:var(--ink);font-family:var(--font-mono);
+      font-size:11px;letter-spacing:.18em;padding:9px 14px;border-radius:2px;cursor:pointer;
+      transition:border-color .25s,background .25s,color .25s}
+    .theme-toggle:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+    .card{position:relative;background:var(--surface);border:1px solid var(--hairline);
+      border-radius:3px;padding:52px 36px;max-width:520px;width:100%}
+    html.js .card{animation:riseIn .9s var(--ease) both}
+    @keyframes riseIn{from{opacity:0;transform:translateY(32px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+    .code{font-family:var(--font-mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+      color:var(--muted-ink);margin-bottom:16px}
+    .code::before{content:"";display:inline-block;width:7px;height:7px;background:var(--signal);margin-right:10px}
+    h1{font-family:var(--font-anton);font-size:clamp(72px,16vw,120px);line-height:.95;
+      text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+    h1 .hl{box-shadow:inset 0 -0.32em 0 var(--signal)}
+    p{color:var(--muted-ink);font-size:15px;line-height:1.65;margin-bottom:30px}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#111;
+      border:1px solid var(--signal);font-family:var(--font-mono);font-size:11px;font-weight:600;
+      letter-spacing:.16em;text-transform:uppercase;padding:13px 24px;border-radius:2px;
+      text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+    .btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-2px)}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+      .hw{animation:none !important}
     }
   </style>
 </head>
 <body>
+  <div class="wireframes" aria-hidden="true"><span class="hw hw-1"></span><span class="hw hw-2"></span><span class="hw hw-3"></span></div>
+  <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme">DARK</button>
   <div class="card">
     <div class="code">// 404_PAGE_NOT_FOUND</div>
-    <h1>404</h1>
+    <h1><span class="hl">404</span></h1>
     <p>The page or resource you were looking for doesn't exist or has been relocated.</p>
     <a href="/" class="btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       Return to Home
     </a>
   </div>
+  <script>
+    /* ---- theme toggle (shared key with index) ---- */
+    (function(){
+      var root=document.documentElement;
+      var toggles=[].slice.call(document.querySelectorAll('.theme-toggle'));
+      function sync(){ toggles.forEach(function(b){ b.textContent = root.getAttribute('data-theme')==='dark' ? 'LIGHT' : 'DARK'; }); }
+      sync();
+      toggles.forEach(function(b){ b.addEventListener('click',function(){
+        var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+        root.setAttribute('data-theme',next);
+        try{localStorage.setItem('talha-portfolio-theme',next);}catch(e){}
+        sync();
+      }); });
+    })();
+  </script>
 </body>
 </html>

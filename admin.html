@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Portal · Experience Gallery Manager | Talha Rehman</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#212121">
+  <meta name="theme-color" content="#F2F2EF">
+  <script>/* talha-theme: apply saved theme before paint (default light paper) */
+  (function(){try{var t=localStorage.getItem('talha-portfolio-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="img/logo/tr-logo.svg">
@@ -21,9 +23,9 @@
       --background: #141414;
       --surface: #1e1e1e;
       --surface-border: #2e2e2e;
-      --primary: #00F050;
-      --primary-glow: rgba(0, 240, 80, 0.4);
-      --secondary: #00D4F0;
+      --primary: #FFC400;
+      --primary-glow: rgba(255, 196, 0, 0.4);
+      --secondary: #5C5C57;
       --text: #f5f5f5;
       --muted: #a3a3a3;
       --danger: #ff3366;
@@ -315,7 +317,7 @@
 
     .photo-stack-zone.dragover {
       border-color: var(--primary);
-      background: rgba(0, 240, 80, 0.04);
+      background: rgba(255, 196, 0, 0.04);
     }
 
     .photo-preview-grid {
@@ -410,7 +412,7 @@
       font-family: var(--font-mono);
       font-size: 9px;
       font-weight: 700;
-      background: rgba(0, 240, 80, 0.9);
+      background: rgba(255, 196, 0, 0.9);
       color: #000;
       padding: 2px 6px;
       border-radius: 4px;
@@ -476,9 +478,9 @@
     }
 
     .tag-count-badge {
-      background: rgba(0, 240, 80, 0.1);
+      background: rgba(255, 196, 0, 0.1);
       color: var(--primary);
-      border: 1px solid rgba(0, 240, 80, 0.3);
+      border: 1px solid rgba(255, 196, 0, 0.3);
       padding: 1px 6px;
       border-radius: 4px;
     }
@@ -523,6 +525,108 @@
       transform: translateY(0);
     }
   </style>
+  <style id="waleed-style">
+  /* ======================================================================
+     WALEED-INSPIRED RESTYLE (adapted, matches index.html): warm paper /
+     near-black, signal yellow sparingly, hairlines, square corners,
+     mono metadata. Functionality, ids and copy unchanged.
+     ====================================================================== */
+  :root{
+    --paper:#F2F2EF; --surface:#FFFFFF; --surface-2:#ECECE8; --ink:#111111;
+    --ink-soft:#2B2B28; --muted-ink:#5C5C57; --hairline:#D8D9D4;
+    --signal:#FFC400; --accent-ink:#7A5800; --header-bg:rgba(242,242,239,.9);
+    --invert-bg:#111111; --invert-ink:#F2F2F2; --overlay:rgba(17,17,17,.55);
+    --danger-ink:#B91C4B; --warn-ink:#8A5A00; --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  [data-theme="dark"]{
+    --paper:#0A0A0A; --surface:#141414; --surface-2:#1C1C1C; --ink:#F2F2F2;
+    --ink-soft:#D8D8D8; --muted-ink:#A3A39D; --hairline:#2A2A2A;
+    --accent-ink:#FFC400; --header-bg:rgba(10,10,10,.9);
+    --invert-bg:#F2F2F2; --invert-ink:#0A0A0A; --overlay:rgba(0,0,0,.78);
+    --danger-ink:#FF8FAB; --warn-ink:#FFCF7D;
+  }
+  html{background:var(--paper);color:var(--ink)}
+  body{background:var(--paper);color:var(--ink);overflow-x:hidden;transition:background-color .45s var(--ease),color .45s var(--ease)}
+  ::selection{background:var(--signal);color:#111}
+  a{color:inherit}
+  .theme-toggle{pointer-events:auto;background:none;border:1px solid var(--hairline);color:var(--ink);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;padding:9px 14px;border-radius:2px;cursor:pointer;
+    transition:border-color .25s,background .25s,color .25s}
+  .theme-toggle:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  html.js .reveal{opacity:0;transform:translateY(28px);filter:blur(5px);
+    transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease);transition-delay:var(--rd,0s)}
+  html.js .reveal.is-in{opacity:1;transform:none;filter:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none;filter:none}
+    .talk-badge svg{animation:none !important}
+  }
+
+  :root{
+    --background:#F2F2EF; --surface:#FFFFFF; --surface-border:#D8D9D4;
+    --primary:#FFC400; --primary-glow:transparent; --secondary:#5C5C57;
+    --text:#111111; --muted:#5C5C57; --danger:#B91C4B;
+  }
+  [data-theme="dark"]{
+    --background:#0A0A0A; --surface:#141414; --surface-border:#2A2A2A;
+    --text:#F2F2F2; --muted:#A3A39D; --danger:#FF4D79;
+  }
+  .admin-header{background:var(--header-bg);border-bottom:1px solid var(--hairline);backdrop-filter:blur(12px)}
+  .admin-logo{color:var(--ink)}
+  .logo-badge{background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:2px}
+  .admin-logo-text{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em}
+  .btn{border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+  .btn-primary{background:var(--signal);color:#111;border:1px solid var(--signal)}
+  .btn-primary:hover{box-shadow:none;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--hairline)}
+  .btn-outline:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .btn-danger{background:transparent;border-color:var(--danger);color:var(--danger-ink)}
+  .btn-danger:hover{background:#C21847;color:#fff;border-color:#C21847}
+  #authOverlay{background:var(--overlay)}
+  .auth-card{background:var(--paper);border:1px solid var(--hairline);border-radius:4px;box-shadow:none;color:var(--ink)}
+  .auth-title{color:var(--ink);text-transform:uppercase}
+  .auth-desc{color:var(--muted-ink)}
+  .auth-card .theme-toggle{margin-top:18px}
+  .form-label{color:var(--muted-ink);letter-spacing:.16em;font-size:11px}
+  .form-input,.form-select,.form-textarea{background:var(--surface);border:1px solid var(--hairline);
+    border-radius:2px;color:var(--ink)}
+  .form-input::placeholder,.form-textarea::placeholder{color:var(--muted-ink)}
+  .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--signal)}
+  .dashboard-top-bar{border-bottom:1px solid var(--hairline)}
+  .dashboard-heading{color:var(--ink);text-transform:uppercase}
+  .stat-pill{background:var(--surface);border:1px solid var(--hairline);border-radius:2px;color:var(--muted-ink)}
+  .stat-pill span.num{color:var(--accent-ink)}
+  .panel-card{background:var(--surface);border:1px solid var(--hairline);border-radius:3px;box-shadow:none;
+    transition:border-color .3s var(--ease)}
+  .panel-card:hover{border-color:var(--ink)}
+  .panel-title-wrap{border-bottom:1px solid var(--hairline)}
+  .panel-title{color:var(--ink);text-transform:uppercase}
+  .photo-stack-zone{background:var(--paper);border:1.5px dashed var(--hairline);border-radius:3px}
+  .photo-stack-zone.dragover{border-color:var(--ink);background:rgba(255,196,0,.08)}
+  .photo-preview-item{border:1px solid var(--hairline);border-radius:2px;background:var(--surface-2)}
+  .photo-preview-item:hover{border-color:var(--ink)}
+  .photo-btn{background:var(--surface);color:var(--ink);border:1px solid var(--hairline);border-radius:2px}
+  .photo-btn:hover{background:var(--signal);color:#111;border-color:var(--signal)}
+  .photo-preview-item .cover-badge{background:var(--signal);color:#111;border-radius:2px}
+  .event-list-item{background:var(--paper);border:1px solid var(--hairline);border-radius:3px}
+  .event-list-item:hover{border-color:var(--ink)}
+  html.js .event-list-item.reveal.is-in:hover{transform:translateX(3px)}
+  .event-item-thumb{background:var(--surface-2);border:1px solid var(--hairline);border-radius:2px}
+  .event-item-title{color:var(--ink);text-transform:uppercase}
+  .event-item-meta{color:var(--muted-ink)}
+  .tag-count-badge{background:transparent;color:var(--accent-ink);border:1px solid var(--hairline);border-radius:2px}
+  .upload-status-row{background:var(--paper);border:1px solid var(--hairline);border-radius:2px;color:var(--ink-soft)}
+  .upload-status-name{color:var(--ink)}
+  .upload-progress-wrap{background:var(--surface-2);border-radius:0}
+  .upload-progress-bar{background:var(--signal)}
+  #adminToast{background:var(--ink);border:1px solid var(--ink);color:var(--paper);border-radius:2px;box-shadow:none}
+  @media (max-width:768px){
+    .admin-header{padding:12px 16px;flex-wrap:wrap;gap:10px}
+    .admin-header-actions{flex-wrap:wrap;gap:8px}
+    .auth-card{padding:28px 20px}
+  }
+  </style>
 </head>
 <body>
 
@@ -533,7 +637,7 @@
       <h2 class="auth-title">ADMIN PORTAL</h2>
       <p class="auth-desc">Manage experience gallery events, upload picture stacks, and update portfolio milestones.</p>
 
-      <div id="loginError" role="alert" style="display:none; background: rgba(255,51,102,0.12); border: 1px solid rgba(255,51,102,0.45); color: #ff8fab; border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; font-size: 13px; text-align: left;"></div>
+      <div id="loginError" role="alert" style="display:none; background: rgba(255,51,102,0.12); border: 1px solid rgba(255,51,102,0.45); color: var(--danger-ink); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; font-size: 13px; text-align: left;"></div>
 
       <form id="loginForm">
         <div class="form-group">
@@ -545,6 +649,7 @@
         </button>
         <p style="font-size: 12px; color: var(--muted); margin-top: 14px;">Password is verified on the server (ADMIN_PASSWORD environment variable). It is kept only in this browser tab session.</p>
       </form>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme">DARK</button>
     </div>
   </div>
 
@@ -556,6 +661,7 @@
     </a>
 
     <div class="admin-header-actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme">DARK</button>
       <a href="gallery.html" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
         <span>VIEW LIVE GALLERY ↗</span>
       </a>
@@ -596,7 +702,7 @@
         </div>
       </div>
 
-      <div id="configBanner" role="alert" style="display:none; background: rgba(255,170,0,0.10); border: 1px solid rgba(255,170,0,0.45); color: #ffcf7d; border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 1.5;"></div>
+      <div id="configBanner" role="alert" style="display:none; background: rgba(255,170,0,0.10); border: 1px solid rgba(255,170,0,0.45); color: var(--warn-ink); border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 1.5;"></div>
 
       <!-- Dashboard Grid -->
       <div class="dashboard-grid">
@@ -983,7 +1089,7 @@
         else if (entry.status === 'done') state.textContent = '✓ Uploaded';
         else if (entry.status === 'error') state.textContent = '✕ ' + entry.error;
         else state.textContent = 'Queued';
-        state.style.color = entry.status === 'error' ? '#ff4d79' : (entry.status === 'done' ? 'var(--primary)' : 'var(--muted)');
+        state.style.color = entry.status === 'error' ? '#ff4d79' : (entry.status === 'done' ? '#1a9e4b' : 'var(--muted)');
         row.appendChild(label);
         row.appendChild(state);
         if (entry.status === 'uploading' || entry.status === 'compressing') {
@@ -1301,6 +1407,47 @@
     // Initialize
     renderPhotoPreviews();
     checkAuth();
-  </script>
+  
+    /* ---- theme toggle (shared key with index) ---- */
+    (function(){
+      var root=document.documentElement;
+      var toggles=[].slice.call(document.querySelectorAll('.theme-toggle'));
+      function sync(){ toggles.forEach(function(b){ b.textContent = root.getAttribute('data-theme')==='dark' ? 'LIGHT' : 'DARK'; }); }
+      sync();
+      toggles.forEach(function(b){ b.addEventListener('click',function(){
+        var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+        root.setAttribute('data-theme',next);
+        try{localStorage.setItem('talha-portfolio-theme',next);}catch(e){}
+        sync();
+      }); });
+    })();
+
+    /* ---- scroll reveals (JS-gated: no-JS stays visible; dynamic cards observed) ---- */
+    (function(){
+      var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var io=null;
+      if(!reduced && 'IntersectionObserver' in window){
+        io=new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        },{threshold:0.08,rootMargin:'0px 0px -4% 0px'});
+      }
+      function arm(el,idx){
+        if(el.classList.contains('reveal')) return;
+        el.classList.add('reveal');
+        el.style.setProperty('--rd',Math.min(idx||0,6)*0.07+'s');
+        if(io){ io.observe(el); } else { el.classList.add('is-in'); }
+      }
+      document.querySelectorAll('.dashboard-top-bar, .panel-card, .auth-card').forEach(function(el,i){ arm(el,i); });
+      var dyn=document.getElementById('eventsListContainer');
+      if(dyn){
+        var armDynamic=function(){ dyn.querySelectorAll('.event-list-item').forEach(function(el,i){ arm(el,i); }); };
+        armDynamic();
+        if('MutationObserver' in window){ new MutationObserver(armDynamic).observe(dyn,{childList:true}); }
+      }
+      /* safety: never leave anything in view hidden */
+      setTimeout(function(){ document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){
+        var r=el.getBoundingClientRect(); if(r.top<window.innerHeight) el.classList.add('is-in'); }); },2500);
+    })();
+</script>
 </body>
 </html>
