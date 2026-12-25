@@ -4202,13 +4202,13 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
       'TypeScript':'typescript','C/C++ (basic)':'cplusplus','FastAPI':'fastapi','Flask':'flask',
       'REST API Design':'openapiinitiative','Next.js':'nextdotjs','React':'react',
       'LangChain & LangGraph':'langchain','Temporal Workflows':'temporal','ETL / Data Pipelines':'apacheairflow',
-      'MinHash/LSH Dedup':'databricks','ChromaDB':'chroma','Pinecone':'pinecone','Sentence-BERT':'huggingface'};
+      'MinHash/LSH Dedup':'databricks','ChromaDB':'https://www.google.com/s2/favicons?domain=trychroma.com&sz=64','Pinecone':'https://www.google.com/s2/favicons?domain=pinecone.io&sz=64','Sentence-BERT':'huggingface','scikit-learn':'scikitlearn','PyTorch':'pytorch','FinBERT & NLLB':'huggingface','OpenCV':'opencv','OOP & Data Structures':'leetcode','Code Review & CI':'githubactions','GenAI Coding Tools':'githubcopilot','Agile Team Delivery':'jira'};
     document.querySelectorAll('.stack-badge').forEach(function(b){
       var label=b.textContent.trim(), slug=STACK_LOGOS[label];
-      if(!slug) return;
+      if(!slug || b.querySelector('img,svg')) return;
       var img=document.createElement('img');
       img.className='stack-logo'; img.alt=''; img.loading='lazy'; img.decoding='async';
-      img.src='https://cdn.simpleicons.org/'+slug;
+      img.src=slug.indexOf('http')===0 ? slug : 'https://cdn.simpleicons.org/'+slug;
       img.onerror=function(){ img.remove(); };
       b.insertBefore(img,b.firstChild);
     });
