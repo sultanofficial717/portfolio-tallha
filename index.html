@@ -1810,7 +1810,9 @@
   .status-pulse-dot{background:#1a9e4b;box-shadow:none}
   @keyframes statusPulse{0%{box-shadow:0 0 0 0 rgba(26,158,75,.55)}70%{box-shadow:0 0 0 9px rgba(26,158,75,0)}100%{box-shadow:0 0 0 0 rgba(26,158,75,0)}}
   .stat-item{border-top:1px solid var(--hairline)}
-  .stat-number,.stat-item h3{color:var(--ink)} .stat-label{color:var(--muted-ink);
+  .stat-item .stat-number,.stat-item h3{color:var(--ink)}
+  .stat-item:hover .stat-number,.stat-item:hover h3{color:var(--accent-ink)}
+  .stat-item .stat-label{color:var(--muted-ink);
     font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .hero-wireframes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .hw{position:absolute;border:1px solid var(--hairline);opacity:.65;animation:hwDrift 26s ease-in-out infinite alternate}
@@ -1890,13 +1892,13 @@
   [data-theme="dark"] .project-row[data-preview="preview-rag"]{--accent:#F472B6}[data-theme="dark"] .project-row[data-preview="preview-edu360"]{--accent:#22D3EE}
   [data-theme="dark"] .project-row[data-preview="preview-footcv"]{--accent:#FB923C}
   @media (hover:hover){
-    .projects-container.has-hover .project-row{opacity:.32}
-    .projects-container.has-hover .project-row.is-hovered{opacity:1}
+    html.js .projects-container.has-hover .project-row:not(.is-hovered){opacity:.3}
+    html.js .projects-container.has-hover .project-row.is-hovered{opacity:1}
     .project-row:hover .project-title,.project-row:focus-visible .project-title{color:var(--accent)}
     .project-row:hover .project-num{color:var(--accent)}
     .project-row:hover .project-arrow-icon{transform:translate(5px,-5px);color:var(--accent)}
   }
-  .floating-project-preview{border:1px solid var(--hairline);border-radius:3px;box-shadow:none}
+  .floating-project-preview{border:1px solid var(--hairline);border-radius:3px;box-shadow:none;opacity:0}
   .project-mobile-thumb{border:1px solid var(--hairline);border-radius:3px}
 
   /* ---- modal ---- */
@@ -1962,8 +1964,9 @@
       display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
     .rail-counter{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--ink)}
     .rail-ticks{display:flex;flex-direction:column;gap:9px;pointer-events:auto}
-    .rail-tick{width:14px;height:1px;background:var(--hairline);border:none;padding:5px 0;background-clip:content-box;cursor:pointer;transition:all .3s var(--ease)}
-    .rail-tick.is-active{width:26px;background-color:var(--signal)}
+    .rail-tick{width:16px;height:2px;background:var(--muted-ink);border:none;padding:5px 0;background-clip:content-box;cursor:pointer;transition:all .3s var(--ease)}
+    .rail-tick:hover{background-color:var(--ink)}
+    .rail-tick.is-active{width:28px;background-color:var(--signal)}
     .rail-label{writing-mode:vertical-rl;font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;color:var(--muted-ink);text-transform:uppercase}
     .container{padding-left:56px;padding-right:56px}
   }
@@ -3250,7 +3253,7 @@
         const offsetTop = e.clientY - wrapRect.top;
 
         if (offsetTop < 0 || offsetTop > wrapRect.height) {
-          gsap.to(floatingPreview, { opacity: 0.85, duration: 0.3 });
+          gsap.to(floatingPreview, { opacity: 0, duration: 0.3 });
           return;
         }
 
@@ -3263,7 +3266,12 @@
       });
 
       projectsListWrap.addEventListener('mouseleave', () => {
-        gsap.to(floatingPreview, { y: 0, opacity: 0.85, duration: 0.5, ease: 'power2.out' });
+        gsap.to(floatingPreview, { opacity: 0, duration: 0.35, ease: 'power2.out' });
+      });
+      projectRows.forEach(row => {
+        row.addEventListener('click', () => {
+          gsap.to(floatingPreview, { opacity: 0, duration: 0.2 });
+        });
       });
 
       projectRows.forEach(row => {
@@ -4023,7 +4031,8 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
         if(counter) counter.textContent=('00'+pct).slice(-3);
         var pos=window.scrollY+window.innerHeight*0.4, active=0;
         railSections.forEach(function(rs,i){ var el=document.getElementById(rs[0]);
-          if(el && el.offsetTop<=pos) active=i; });
+          if(el && (el.getBoundingClientRect().top+window.scrollY)<=pos) active=i; });
+        if(pct>=99) active=railSections.length-1;
         tickEls.forEach(function(t,i){ t.classList.toggle('is-active',i===active); });
         if(railLabel) railLabel.textContent=railSections[active][1];
         scrubUpdate();
