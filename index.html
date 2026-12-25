@@ -2074,6 +2074,29 @@
 
   .btn-custom.btn-primary,.btn-custom.btn-outline{border-radius:999px}
   .banner-tertiary-link{border:1px solid var(--hairline);border-radius:999px;padding:10px 18px;background:var(--surface)}
+
+  /* consistency pass: 4 button styles, 4 radii, tight type scale */
+  :root{--r-card:18px;--r-box:12px;--r-pill:999px}
+  .logo-badge,.drawer-link-btn,.menu-drawer,.case-modal-box,.voice-popup-card,.community-card,
+  .workflow-card,.experience-item,.banner-stats,.floating-project-preview{border-radius:var(--r-card)}
+  .banner-title .highlight{border-radius:var(--r-box)}
+  .btn-custom,.btn-custom.btn-primary,.btn-custom.btn-outline,.desktop-nav .nav-cta-btn,.popup-call-btn{
+    font-family:var(--font-mono);font-size:14px;letter-spacing:.06em;border-radius:var(--r-pill);min-height:44px;padding:0 22px}
+  .theme-toggle,.pause-anim-btn,.social-pill,.query-chip,.banner-tertiary-link{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;border-radius:var(--r-pill);
+    border:1px solid var(--ink);background:transparent;color:var(--ink);min-height:40px;padding:9px 16px}
+  .banner-tertiary-link{background:var(--surface)}
+  .modal-close-btn,.popup-close-btn,.burger-btn{border-radius:var(--r-pill);border:1px solid var(--hairline);
+    background:var(--surface);color:var(--ink);width:44px;height:44px}
+  .desktop-nav .nav-link{font-size:12px}
+  .logo-text{font-size:12px}
+  .section-title-text{font-size:28px}
+  .project-title{font-size:22px}
+  .exp-role,.comm-title,.workflow-title{font-size:18px}
+  .banner-desc,.about-bio,.exp-details,.comm-desc,.workflow-desc,.project-desc{font-size:16px}
+  .drawer-link-btn{font-size:16px}
+  .stack-category-name{font-size:14px}
+  .stat-item .stat-number{font-size:28px}
   </style>
 </head>
 <body>
