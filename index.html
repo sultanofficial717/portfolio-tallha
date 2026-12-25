@@ -2066,6 +2066,11 @@
   /* rounded headline highlight box + CTA */
   .banner-title .highlight{background:var(--signal);color:#111;box-shadow:none;border-radius:.16em;
     padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+  /* stack tool logos */
+  .stack-badge{display:inline-flex;align-items:center;gap:8px}
+  .stack-logo{width:18px;height:18px;flex-shrink:0}
+  [data-theme="dark"] .stack-logo{filter:brightness(1.6)}
   </style>
 </head>
 <body>
@@ -4185,6 +4190,25 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
       },{threshold:0.4});
       pio.observe(pipe);
     }else if(pipe){ pipe.classList.add('is-drawn'); }
+
+
+    /* ---- stack tool logos (Simple Icons CDN, hides itself if missing) ---- */
+    var STACK_LOGOS={'Machine Learning':'scikitlearn','Natural Language Processing (NLP)':'huggingface',
+      'Retrieval Augmented Generation (RAG)':'langchain','Python':'python','Data Science':'jupyter',
+      'SQL':'postgresql','PostgreSQL':'postgresql','Pandas':'pandas','JavaScript':'javascript',
+      'TypeScript':'typescript','C/C++ (basic)':'cplusplus','FastAPI':'fastapi','Flask':'flask',
+      'REST API Design':'openapiinitiative','Next.js':'nextdotjs','React':'react',
+      'LangChain & LangGraph':'langchain','Temporal Workflows':'temporal','ETL / Data Pipelines':'apacheairflow',
+      'MinHash/LSH Dedup':'databricks','ChromaDB':'chroma','Pinecone':'pinecone','Sentence-BERT':'huggingface'};
+    document.querySelectorAll('.stack-badge').forEach(function(b){
+      var label=b.textContent.trim(), slug=STACK_LOGOS[label];
+      if(!slug) return;
+      var img=document.createElement('img');
+      img.className='stack-logo'; img.alt=''; img.loading='lazy'; img.decoding='async';
+      img.src='https://cdn.simpleicons.org/'+slug;
+      img.onerror=function(){ img.remove(); };
+      b.insertBefore(img,b.firstChild);
+    });
 
     /* ---- chapter transition: shrink out -> wireframe room -> zoom in ---- */
     var overlay=document.createElement('div');
