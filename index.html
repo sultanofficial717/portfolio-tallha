@@ -1995,6 +1995,36 @@
     animation-play-state:paused !important;transition:none !important}
   html.anim-paused .reveal{opacity:1 !important;transform:none !important;filter:none !important}
   html.anim-paused .scrub-word{color:inherit !important}
+  /* ---- usability audit fixes (2026-12-25): 4 button styles, 8-step type scale,
+     min 12px text, sentence case for long labels/headings ---- */
+  :root{--fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-22:22px;--fs-28:28px;--fs-36:36px;--fs-48:48px}
+  /* 1) Buttons: primary / outline / text / icon only */
+  .btn-custom,.desktop-nav .nav-cta-btn,.popup-call-btn{font-family:var(--font-mono);font-size:var(--fs-14);
+    letter-spacing:.06em;border-radius:2px;min-height:44px}
+  .btn-custom.btn-outline,.theme-toggle,.social-pill,.query-chip,.pause-anim-btn,.preloader-skip{
+    font-family:var(--font-mono);font-size:var(--fs-12);letter-spacing:.08em;border-radius:2px;
+    border:1px solid var(--ink);background:transparent;color:var(--ink);min-height:40px}
+  .theme-toggle,.social-pill,.query-chip,.pause-anim-btn{padding:9px 14px}
+  .desktop-nav .nav-link,.banner-tertiary-link{font-family:var(--font-mono);font-size:var(--fs-12);letter-spacing:.1em}
+  .modal-close-btn,.burger-btn{border-radius:2px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink)}
+  /* 2) Type scale: map UI text onto the scale */
+  .logo-text,.desktop-nav .nav-link,.desktop-nav .nav-cta-btn,.theme-toggle,.drawer-label,
+  .banner-status-badge,.stat-item .stat-label,.chapter-eyebrow,.exp-company,.exp-meta,
+  .project-tech-tags,.comm-tag,.cert-status-badge,.rail-counter,.rail-label,.pause-anim-btn,
+  .preloader-caption,.preloader-skip,.popup-status-text{font-size:var(--fs-12)}
+  .banner-tertiary-link,.stack-badge span,.social-pill,.query-chip,.footer-attribution-wrap{font-size:var(--fs-14)}
+  .workflow-desc,.exp-details,.comm-desc{font-size:var(--fs-16)}
+  .section-title-text{font-size:var(--fs-28)}
+  /* 3-11) Sentence case where text is long; caps only for short labels */
+  .logo-text{text-transform:none;letter-spacing:.06em}
+  .stat-item .stat-label{text-transform:none;letter-spacing:.02em;line-height:1.45}
+  .exp-company{text-transform:none;letter-spacing:.04em}
+  .section-title-text{text-transform:none;letter-spacing:.01em}
+  .project-title{text-transform:none;letter-spacing:.01em}
+  .comm-tag{text-transform:none;letter-spacing:.04em}
+  .chapter-eyebrow{text-transform:none;letter-spacing:.14em}
+  .contact-giant-email{text-transform:none;letter-spacing:0}
+  .banner-status-badge{letter-spacing:.02em;line-height:1.5}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
     html{scroll-behavior:auto}
@@ -2064,7 +2094,7 @@
   <header class="site-header">
     <a href="#banner" class="site-logo">
       <span class="logo-badge">TR</span>
-      <span class="logo-text" id="headerDynamicTitle">TALHA REHMAN</span>
+      <span class="logo-text" id="headerDynamicTitle">Talha Rehman</span>
     </a>
 
     <!-- Desktop Navigation Bar (Issue 14 Fix) -->
@@ -2984,7 +3014,7 @@
   <nav class="chapter-rail" id="chapterRail" aria-label="Page chapters">
     <span class="rail-counter" id="railCounter">000</span>
     <span class="rail-ticks" id="railTicks"></span>
-    <span class="rail-label" id="railLabel">HOME</span>
+    <span class="rail-label" id="railLabel">Home</span>
   </nav>
   <a href="#contact" class="talk-badge" aria-label="Let's talk — go to contact section">
     <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -3124,13 +3154,13 @@
 
     const PAGE_SECTIONS = [
       { id: 'banner', title: 'TALHA REHMAN' },
-      { id: 'about', title: '01 // ABOUT ME' },
-      { id: 'stack', title: '02 // MY STACK' },
-      { id: 'experience', title: '03 // EXPERIENCE' },
-      { id: 'projects', title: '04 // RESEARCH & PROJECTS' },
-      { id: 'community', title: '05 // EVENTS & COMMUNITIES' },
-      { id: 'certifications', title: '06 // CERTIFICATIONS & BADGES' },
-      { id: 'contact', title: '07 // GET IN TOUCH' }
+      { id: 'about', title: '01 // About me' },
+      { id: 'stack', title: '02 // My stack' },
+      { id: 'experience', title: '03 // Experience' },
+      { id: 'projects', title: '04 // Research & projects' },
+      { id: 'community', title: '05 // Events & communities' },
+      { id: 'certifications', title: '06 // Certifications & badges' },
+      { id: 'contact', title: '07 // Get in touch' }
     ];
 
     let currentSectionTitle = 'TALHA REHMAN';
@@ -4003,8 +4033,8 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
     setTimeout(function(){ var h=document.getElementById('banner'); if(h) h.classList.add('hero-in'); }, reduced?0:1150);
 
     /* ---- chapter eyebrows ---- */
-    var chapters=[['about','01 — ABOUT'],['stack','02 — STACK'],['experience','03 — EXPERIENCE'],
-      ['projects','04 — PROJECTS'],['community','05 — COMMUNITY'],['certifications','06 — CERTIFICATIONS']];
+    var chapters=[['about','01 — About'],['stack','02 — Stack'],['experience','03 — Experience'],
+      ['projects','04 — Projects'],['community','05 — Community'],['certifications','06 — Certifications']];
     chapters.forEach(function(c){
       var sec=document.getElementById(c[0]); if(!sec) return;
       var wrap=sec.querySelector('.section-title-wrap'); if(!wrap||wrap.querySelector('.chapter-eyebrow')) return;
@@ -4013,8 +4043,8 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
     });
 
     /* ---- chapter rail: ticks, counter, active label ---- */
-    var railSections=[['banner','HOME'],['about','ABOUT'],['stack','STACK'],['experience','EXPERIENCE'],
-      ['projects','PROJECTS'],['community','COMMUNITY'],['certifications','CERTIFICATIONS'],['contact','CONTACT']];
+    var railSections=[['banner','Home'],['about','About'],['stack','Stack'],['experience','Experience'],
+      ['projects','Projects'],['community','Community'],['certifications','Certifications'],['contact','Contact']];
     var ticksWrap=document.getElementById('railTicks'), counter=document.getElementById('railCounter'),
         railLabel=document.getElementById('railLabel'), tickEls=[];
     if(ticksWrap){
