@@ -1411,6 +1411,13 @@
     border-bottom:1px solid var(--hairline)}
   .photo-scroll-dialog{overflow-y:auto;max-height:94dvh}
   .modal-showcase-area{height:min(420px,44dvh);flex-shrink:0}
+
+  /* accessibility audit fixes: determinable contrast + visible focus */
+  .logo-text{color:var(--ink)}
+  .theme-toggle,.back-btn-pill{background:var(--surface);color:var(--ink)}
+  .card-inspect-btn{font-family:var(--font-mono);cursor:pointer}
+  .card-inspect-btn:focus-visible,.theme-toggle:focus-visible,.back-btn-pill:focus-visible,
+  .filter-tab-btn:focus-visible,.talk-badge:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
   </style>
 </head>
 <body>
@@ -1587,7 +1594,7 @@
       </div>
 
       <p style="font-size: 13px; color: var(--muted-ink);">
-        Tailored for <strong>Talha Rehman</strong> · Data &amp; AI Engineer · <a href="index.html" style="color: var(--accent-ink); text-decoration: none;">Return to Home Portfolio</a>
+        Tailored for <strong>Talha Rehman</strong> · Data &amp; AI Engineer · <a href="index.html" style="color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px;">Return to Home Portfolio</a>
       </p>
     </div>
   </footer>
@@ -1915,9 +1922,6 @@
         card.className = 'photo-stack-card';
         card.setAttribute('data-category', ev.category);
         card.setAttribute('data-id', ev.id);
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', 'Open photo stack: ' + (ev.title || 'milestone'));
 
         const images = safeImages(ev);
         const coverImg = optimizedImg(images[0], 900);
@@ -1947,22 +1951,16 @@
                 </div>
               </div>
 
-              <div class="card-inspect-btn">
+              <button type="button" class="card-inspect-btn" aria-label="Open photo stack: ${escapeHtml(ev.title || 'milestone')}">
                 <span>Browse Photo Stack</span>
                 <span aria-hidden="true">➔</span>
-              </div>
+              </button>
             </div>
           </div>
         `;
 
         card.addEventListener('click', () => {
           openPhotoScrollModal(ev);
-        });
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openPhotoScrollModal(ev);
-          }
         });
 
         galleryGrid.appendChild(card);
