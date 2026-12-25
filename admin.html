@@ -1449,5 +1449,42 @@
         var r=el.getBoundingClientRect(); if(r.top<window.innerHeight) el.classList.add('is-in'); }); },2500);
     })();
 </script>
+
+<script>
+/* page transition: wireframe room between pages (reference-style) */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st=document.createElement('style');
+  st.textContent='.page-overlay{position:fixed;inset:0;z-index:9000;background:var(--paper,#F2F2EF);opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;transition:opacity .32s cubic-bezier(0.16,1,0.3,1)}'
+    +'.page-overlay.is-on{opacity:1;pointer-events:auto}'
+    +'.page-overlay .po-frame{position:absolute;border:1px solid var(--hairline,#D8D9D4);transition:transform .55s cubic-bezier(0.16,1,0.3,1)}'
+    +'.po-f1{inset:9% 7%}.po-f2{inset:17% 15%}.po-f3{inset:26% 24%;border-color:var(--signal,#FFC400)}'
+    +'.page-overlay:not(.is-on) .po-f1{transform:scale(1.14)}.page-overlay:not(.is-on) .po-f2{transform:scale(1.22)}.page-overlay:not(.is-on) .po-f3{transform:scale(1.32)}'
+    +'.po-label{font-family:var(--font-mono,monospace);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink,#111);display:flex;align-items:center;gap:12px}'
+    +'.po-label::before{content:"";width:8px;height:8px;background:var(--signal,#FFC400)}';
+  document.head.appendChild(st);
+  var ov=document.createElement('div'); ov.className='page-overlay'; ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<span class="po-frame po-f1"></span><span class="po-frame po-f2"></span><span class="po-frame po-f3"></span><span class="po-label"></span>';
+  document.body.appendChild(ov);
+  var label=ov.querySelector('.po-label');
+  /* fade in on arrival */
+  ov.classList.add('is-on');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    setTimeout(function(){ ov.classList.remove('is-on'); },60); }); });
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href || href.charAt(0)==='#' || href.indexOf('mailto:')===0 || href.indexOf('http')===0) return;
+    if(a.target==='_blank' || a.hasAttribute('download')) return;
+    if(!/\.html($|#)/.test(href) && href!=='/') return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault();
+      label.textContent=href.indexOf('gallery')>-1?'Gallery':href.indexOf('admin')>-1?'Admin':'Home';
+      ov.classList.add('is-on');
+      setTimeout(function(){ window.location.href=href; },460);
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -1385,6 +1385,39 @@
     .site-header{padding:14px 16px}.nav-header-actions{gap:8px;flex-wrap:wrap;justify-content:flex-end}
     .back-btn-pill{padding:8px 12px}
   }
+
+  /* overlap fixes (2026-12-25): stack layers, fixed badge/mic, hero underline */
+  .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:44px 32px}
+  .photo-stack-card{margin-top:14px}
+  .stack-layer-back-2{top:-10px;left:8px;right:8px;transform:rotate(1.2deg)}
+  .stack-layer-back-1{top:-5px;left:4px;right:4px;transform:rotate(-.8deg)}
+  .photo-stack-card:hover .stack-layer-back-2{transform:rotate(2.2deg) translateY(-3px) translateX(4px)}
+  .photo-stack-card:hover .stack-layer-back-1{transform:rotate(-1.6deg) translateY(-2px) translateX(-3px)}
+  .gallery-hero{padding-top:140px}
+  .gallery-hero-title{line-height:1.05;margin-bottom:24px}
+  .gallery-hero-title span.lime{box-shadow:inset 0 -0.22em 0 var(--signal)}
+  body{padding-bottom:128px}
+  .talk-badge{width:88px;height:88px;left:18px;bottom:18px}
+  .theme-toggle,.back-btn-pill,.gallery-lead-tag,.filter-tab-btn,.card-role,.card-inspect-btn,
+  .card-overlay-badge,.card-year-badge,.card-stack-count-badge,.filter-count{font-size:12px}
+  .card-title{text-transform:none}
+  .footer-email-link{text-transform:none;overflow-wrap:anywhere}
+  @media (max-width:768px){.talk-badge{width:64px;height:64px;left:12px;bottom:12px}body{padding-bottom:96px}}
+
+  /* overlap fixes round 2: opaque header, uncropped covers, badges off artwork, lightbox fit */
+  :root{--header-bg:rgba(242,242,239,.97)}
+  [data-theme="dark"]{--header-bg:rgba(10,10,10,.97)}
+  .site-header{background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hairline)}
+  .card-media-wrap{height:auto;aspect-ratio:16/9}
+  .card-media-wrap img,.card-media-wrap svg{object-fit:contain;background:var(--surface-2)}
+  .card-badges-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .card-badges-row .card-overlay-badge,.card-badges-row .card-year-badge,.card-badges-row .card-stack-count-badge{
+    position:static;color:var(--ink);background:var(--surface-2);border:1px solid var(--hairline);
+    backdrop-filter:none;padding:4px 10px;border-radius:2px}
+  .card-badges-row .card-stack-count-badge{background:var(--signal);color:#111;border-color:var(--signal)}
+  .photo-scroll-dialog{overflow-y:auto;max-height:94dvh}
+  .modal-showcase-area{height:min(420px,44dvh);flex-shrink:0}
   </style>
 </head>
 <body>
@@ -1869,12 +1902,14 @@
           <div class="card-front">
             <div class="card-media-wrap">
               <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(ev.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/gallery/tech-fusion-event.svg'">
-              <span class="card-overlay-badge badge-${escapeHtml(ev.category)}">${escapeHtml(formatCategoryName(ev.category))}</span>
-              <span class="card-year-badge">${escapeHtml(ev.year || '')}</span>
-              <span class="card-stack-count-badge">📷 ${count} ${count === 1 ? 'Photo' : 'Photos Stack'}</span>
             </div>
 
             <div class="card-body">
+              <div class="card-badges-row">
+                <span class="card-overlay-badge badge-${escapeHtml(ev.category)}">${escapeHtml(formatCategoryName(ev.category))}</span>
+                <span class="card-year-badge">${escapeHtml(ev.year || '')}</span>
+                <span class="card-stack-count-badge">📷 ${count} ${count === 1 ? 'Photo' : 'Photos Stack'}</span>
+              </div>
               <div>
                 <p class="card-role">${escapeHtml(ev.role || 'Contributor')}</p>
                 <h3 class="card-title">${escapeHtml(ev.title)}</h3>
@@ -2277,5 +2312,42 @@
     <span class="talk-badge-arrow" aria-hidden="true">&#8599;</span>
   </a>
 
+
+<script>
+/* page transition: wireframe room between pages (reference-style) */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st=document.createElement('style');
+  st.textContent='.page-overlay{position:fixed;inset:0;z-index:9000;background:var(--paper,#F2F2EF);opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;transition:opacity .32s cubic-bezier(0.16,1,0.3,1)}'
+    +'.page-overlay.is-on{opacity:1;pointer-events:auto}'
+    +'.page-overlay .po-frame{position:absolute;border:1px solid var(--hairline,#D8D9D4);transition:transform .55s cubic-bezier(0.16,1,0.3,1)}'
+    +'.po-f1{inset:9% 7%}.po-f2{inset:17% 15%}.po-f3{inset:26% 24%;border-color:var(--signal,#FFC400)}'
+    +'.page-overlay:not(.is-on) .po-f1{transform:scale(1.14)}.page-overlay:not(.is-on) .po-f2{transform:scale(1.22)}.page-overlay:not(.is-on) .po-f3{transform:scale(1.32)}'
+    +'.po-label{font-family:var(--font-mono,monospace);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink,#111);display:flex;align-items:center;gap:12px}'
+    +'.po-label::before{content:"";width:8px;height:8px;background:var(--signal,#FFC400)}';
+  document.head.appendChild(st);
+  var ov=document.createElement('div'); ov.className='page-overlay'; ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<span class="po-frame po-f1"></span><span class="po-frame po-f2"></span><span class="po-frame po-f3"></span><span class="po-label"></span>';
+  document.body.appendChild(ov);
+  var label=ov.querySelector('.po-label');
+  /* fade in on arrival */
+  ov.classList.add('is-on');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    setTimeout(function(){ ov.classList.remove('is-on'); },60); }); });
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href || href.charAt(0)==='#' || href.indexOf('mailto:')===0 || href.indexOf('http')===0) return;
+    if(a.target==='_blank' || a.hasAttribute('download')) return;
+    if(!/\.html($|#)/.test(href) && href!=='/') return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault();
+      label.textContent=href.indexOf('gallery')>-1?'Gallery':href.indexOf('admin')>-1?'Admin':'Home';
+      ov.classList.add('is-on');
+      setTimeout(function(){ window.location.href=href; },460);
+    });
+  });
+})();
+</script>
 </body>
 </html>

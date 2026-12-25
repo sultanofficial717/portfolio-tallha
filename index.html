@@ -1898,7 +1898,9 @@
     .project-row:hover .project-num{color:var(--accent)}
     .project-row:hover .project-arrow-icon{transform:translate(5px,-5px);color:var(--accent)}
   }
-  .floating-project-preview{border:1px solid var(--hairline);border-radius:3px;box-shadow:none;opacity:0}
+  .floating-project-preview{border:1px solid var(--hairline);border-radius:3px;box-shadow:none;opacity:0;
+    width:min(420px,36vw);height:auto;aspect-ratio:16/9}
+  .floating-preview-img{object-fit:cover;object-position:center}
   .project-mobile-thumb{border:1px solid var(--hairline);border-radius:3px}
 
   /* ---- modal ---- */
@@ -1987,14 +1989,35 @@
   html.js .reveal{opacity:0;transform:translateY(30px);filter:blur(5px);
     transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease);transition-delay:var(--rd,0s)}
   html.js .reveal.is-in{opacity:1;transform:none;filter:none}
-  html.js section.chapter-settle{animation:chapterSettle .7s var(--ease)}
-  @keyframes chapterSettle{from{transform:scale(.985);opacity:.55}to{transform:scale(1);opacity:1}}
+  html.js section.chapter-settle{animation:chapterSettle .85s var(--ease)}
+  @keyframes chapterSettle{from{transform:scale(.94);opacity:.25;filter:blur(6px)}to{transform:scale(1);opacity:1;filter:none}}
+  html.js section.chapter-exit{animation:chapterExit .38s var(--ease) both}
+  @keyframes chapterExit{from{transform:scale(1);opacity:1;filter:none}to{transform:scale(.94);opacity:.25;filter:blur(6px)}}
+  /* chapter transition overlay: wireframe room between sections (reference-style) */
+  .chapter-overlay{position:fixed;inset:0;z-index:9000;background:var(--paper);opacity:0;pointer-events:none;
+    display:flex;align-items:center;justify-content:center;transition:opacity .32s var(--ease)}
+  .chapter-overlay.is-on{opacity:1;pointer-events:auto}
+  .chapter-overlay .co-frame{position:absolute;border:1px solid var(--hairline);transition:transform .55s var(--ease),opacity .55s var(--ease)}
+  .co-f1{inset:9% 7%}.co-f2{inset:17% 15%}.co-f3{inset:26% 24%;border-color:var(--signal)}
+  .chapter-overlay:not(.is-on) .co-f1{transform:scale(1.14)}.chapter-overlay:not(.is-on) .co-f2{transform:scale(1.22)}
+  .chapter-overlay:not(.is-on) .co-f3{transform:scale(1.32)}
+  .co-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);
+    display:flex;align-items:center;gap:12px;transform:translateY(8px);opacity:0;transition:all .4s var(--ease) .08s}
+  .co-label::before{content:"";width:8px;height:8px;background:var(--signal)}
+  .chapter-overlay.is-on .co-label{transform:none;opacity:1}
 
   /* ---- pause + reduced motion ---- */
   html.anim-paused *,html.anim-paused *::before,html.anim-paused *::after{
     animation-play-state:paused !important;transition:none !important}
   html.anim-paused .reveal{opacity:1 !important;transform:none !important;filter:none !important}
   html.anim-paused .scrub-word{color:inherit !important}
+
+  /* overlap fixes: opaque header, preview clear of tags */
+  :root{--header-bg:rgba(242,242,239,.97)}
+  [data-theme="dark"]{--header-bg:rgba(10,10,10,.97)}
+  .site-header{background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .floating-project-preview{width:min(380px,34vw)}
+  .projects-list-wrap:hover .project-tech-tags{opacity:.12;transition:opacity .3s var(--ease)}
   /* ---- usability audit fixes (2026-12-25): 4 button styles, 8-step type scale,
      min 12px text, sentence case for long labels/headings ---- */
   :root{--fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-22:22px;--fs-28:28px;--fs-36:36px;--fs-48:48px}
@@ -3236,7 +3259,8 @@
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
           setTimeout(() => {
-            targetEl.scrollIntoView({ behavior: 'smooth' });
+            if (window.__chapterGo) window.__chapterGo(targetEl);
+            else targetEl.scrollIntoView({ behavior: 'smooth' });
           }, 300);
         }
       });
@@ -4052,7 +4076,8 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
         var b=document.createElement('button'); b.type='button'; b.className='rail-tick';
         b.setAttribute('aria-label','Go to '+rs[1].toLowerCase()+' section');
         b.addEventListener('click',function(){ var t=document.getElementById(rs[0]);
-          if(t) t.scrollIntoView({behavior:reduced?'auto':'smooth'}); });
+          if(t&&window.__chapterGo) window.__chapterGo(t);
+          else if(t) t.scrollIntoView({behavior:reduced?'auto':'smooth'}); });
         ticksWrap.appendChild(b); tickEls.push(b);
       });
     }
@@ -4150,16 +4175,87 @@ You ARE speaking as Talha's portfolio representative. Always answer in first per
       pio.observe(pipe);
     }else if(pipe){ pipe.classList.add('is-drawn'); }
 
-    /* ---- anchor chapter settle ---- */
+    /* ---- chapter transition: shrink out -> wireframe room -> zoom in ---- */
+    var overlay=document.createElement('div');
+    overlay.className='chapter-overlay'; overlay.setAttribute('aria-hidden','true');
+    overlay.innerHTML='<span class="co-frame co-f1"></span><span class="co-frame co-f2"></span>'+
+      '<span class="co-frame co-f3"></span><span class="co-label"></span>';
+    document.body.appendChild(overlay);
+    var coLabel=overlay.querySelector('.co-label'), transitioning=false;
+    var sectionLabels={banner:'00 — Home',about:'01 — About',stack:'02 — Stack',experience:'03 — Experience',
+      projects:'04 — Projects',community:'05 — Community',certifications:'06 — Certifications',contact:'07 — Contact'};
+    function currentSection(){
+      var pos=window.scrollY+window.innerHeight*0.4, cur=null;
+      document.querySelectorAll('section[id],footer[id]').forEach(function(el){
+        if((el.getBoundingClientRect().top+window.scrollY)<=pos) cur=el; });
+      return cur;
+    }
+    function chapterGo(target){
+      if(!target) return;
+      if(reduced||paused){ target.scrollIntoView({behavior:'auto'}); return; }
+      if(transitioning) return;
+      var from=currentSection();
+      if(from===target){ target.scrollIntoView({behavior:'smooth'}); return; }
+      transitioning=true;
+      coLabel.textContent=sectionLabels[target.id]||target.id;
+      if(from){ from.classList.remove('chapter-exit'); void from.offsetWidth; from.classList.add('chapter-exit'); }
+      setTimeout(function(){ overlay.classList.add('is-on'); },120);
+      setTimeout(function(){
+        target.scrollIntoView({behavior:'auto'});
+        if(from) from.classList.remove('chapter-exit');
+        target.classList.remove('chapter-settle'); void target.offsetWidth;
+        target.classList.add('chapter-settle');
+        history.replaceState(null,'','#'+target.id);
+      },460);
+      setTimeout(function(){ overlay.classList.remove('is-on'); },620);
+      setTimeout(function(){ transitioning=false; target.classList.remove('chapter-settle'); },1350);
+    }
+    window.__chapterGo=chapterGo;
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click',function(){
+      a.addEventListener('click',function(e){
         var id=a.getAttribute('href'); if(id.length<2) return;
-        var target=document.querySelector(id); if(!target||reduced||paused) return;
-        setTimeout(function(){ target.classList.remove('chapter-settle');
-          void target.offsetWidth; target.classList.add('chapter-settle'); },650);
+        var target=document.querySelector(id); if(!target) return;
+        e.preventDefault(); chapterGo(target);
       });
     });
   })();
   </script>
+
+<script>
+/* page transition: wireframe room between pages (reference-style) */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st=document.createElement('style');
+  st.textContent='.page-overlay{position:fixed;inset:0;z-index:9000;background:var(--paper,#F2F2EF);opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;transition:opacity .32s cubic-bezier(0.16,1,0.3,1)}'
+    +'.page-overlay.is-on{opacity:1;pointer-events:auto}'
+    +'.page-overlay .po-frame{position:absolute;border:1px solid var(--hairline,#D8D9D4);transition:transform .55s cubic-bezier(0.16,1,0.3,1)}'
+    +'.po-f1{inset:9% 7%}.po-f2{inset:17% 15%}.po-f3{inset:26% 24%;border-color:var(--signal,#FFC400)}'
+    +'.page-overlay:not(.is-on) .po-f1{transform:scale(1.14)}.page-overlay:not(.is-on) .po-f2{transform:scale(1.22)}.page-overlay:not(.is-on) .po-f3{transform:scale(1.32)}'
+    +'.po-label{font-family:var(--font-mono,monospace);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink,#111);display:flex;align-items:center;gap:12px}'
+    +'.po-label::before{content:"";width:8px;height:8px;background:var(--signal,#FFC400)}';
+  document.head.appendChild(st);
+  var ov=document.createElement('div'); ov.className='page-overlay'; ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<span class="po-frame po-f1"></span><span class="po-frame po-f2"></span><span class="po-frame po-f3"></span><span class="po-label"></span>';
+  document.body.appendChild(ov);
+  var label=ov.querySelector('.po-label');
+  /* fade in on arrival */
+  ov.classList.add('is-on');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    setTimeout(function(){ ov.classList.remove('is-on'); },60); }); });
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href || href.charAt(0)==='#' || href.indexOf('mailto:')===0 || href.indexOf('http')===0) return;
+    if(a.target==='_blank' || a.hasAttribute('download')) return;
+    if(!/\.html($|#)/.test(href) && href!=='/') return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault();
+      label.textContent=href.indexOf('gallery')>-1?'Gallery':href.indexOf('admin')>-1?'Admin':'Home';
+      ov.classList.add('is-on');
+      setTimeout(function(){ window.location.href=href; },460);
+    });
+  });
+})();
+</script>
 </body>
 </html>
