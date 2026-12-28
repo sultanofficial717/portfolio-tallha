@@ -40,10 +40,10 @@
   {
     "id": "tech-fusion-2026",
     "category": "event",
-    "year": "2025–2026",
+    "year": "2025\u20132026",
     "role": "Lead Organizer & Founder",
     "title": "TechFusion 2025 & 2026",
-    "subtitle": "Bahria University Annual Tech Festival · GDG Islamabad",
+    "subtitle": "Bahria University Annual Tech Festival \u00b7 GDG Islamabad",
     "desc": "Founded and ran Bahria University's annual tech festival in 2025 and again on 14 Nov 2026, with 500+ students and professionals, participation from 15+ universities, technical panels, hackathon tracks and corporate sponsorships.",
     "tags": [
       "50+ Volunteers",
@@ -94,9 +94,9 @@
     "id": "aiseekho-hackathon",
     "category": "event",
     "year": "2026",
-    "role": "Hackathon Finalist · NIC Islamabad",
+    "role": "Hackathon Finalist \u00b7 NIC Islamabad",
     "title": "AISeekho Builders Day",
-    "subtitle": "GDG Islamabad Hackathon · National Incubation Center (NIC) Islamabad",
+    "subtitle": "GDG Islamabad Hackathon \u00b7 National Incubation Center (NIC) Islamabad",
     "desc": "Lead the data and registration team at competitive AISeekho Builders Day / GDG Islamabad Hackathon held at National Incubation Center (NIC) Islamabad. Designed and delivered prototype solutions leveraging Google AI Studio, Gemini 1.5 multimodal APIs, and structured JSON prompt chains.",
     "tags": [
       "Data & Registration Lead",
@@ -184,13 +184,13 @@
   {
     "id": "fast-nuces-lab",
     "category": "research",
-    "year": "2026–Pres.",
-    "role": "Research Intern · Data Pipelines & NLP",
+    "year": "2026\u2013Pres.",
+    "role": "Research Intern \u00b7 Data Pipelines & NLP",
     "title": "FAST-NUCES DataInsight Lab",
     "subtitle": "Brazilian Energy Market NLP & Price-Gap Analytics",
-    "desc": "Built the data pipeline for a Brazilian energy-market forecasting study: ~490K scraped Portuguese news articles deduplicated (MinHash/LSH) and filtered to ~30K documents, translated with NLLB, topic-labelled with Gemini and sentiment-scored with FinBERT, then merged with PLD/CMO price data across CCEE submarkets. Forecast R² improved from 0.8257 to 0.8755 under walk-forward validation.",
+    "desc": "Built the data pipeline for a Brazilian energy-market forecasting study: ~490K scraped Portuguese news articles deduplicated (MinHash/LSH) and filtered to ~30K documents, translated with NLLB, topic-labelled with Gemini and sentiment-scored with FinBERT, then merged with PLD/CMO price data across CCEE submarkets. Forecast R\u00b2 improved from 0.8257 to 0.8755 under walk-forward validation.",
     "tags": [
-      "~490K → ~30K Docs",
+      "~490K \u2192 ~30K Docs",
       "ETL Pipeline",
       "NLLB & FinBERT",
       "Walk-Forward Validation"
@@ -206,15 +206,15 @@
       },
       {
         "title": "Timeline",
-        "value": "Aug 2026 – Present"
+        "value": "Aug 2026 \u2013 Present"
       },
       {
         "title": "Corpus",
-        "value": "~490K raw → ~30K curated docs"
+        "value": "~490K raw \u2192 ~30K curated docs"
       },
       {
         "title": "Result",
-        "value": "R² 0.8257 → 0.8755 (12-hour forecast)"
+        "value": "R\u00b2 0.8257 \u2192 0.8755 (12-hour forecast)"
       }
     ],
     "actions": [
@@ -262,7 +262,7 @@
       },
       {
         "title": "Timeline",
-        "value": "Jul–Sep 2025"
+        "value": "Jul\u2013Sep 2025"
       }
     ],
     "actions": [
@@ -277,7 +277,7 @@
     "id": "ceai-medical-cv",
     "category": "research",
     "year": "2024",
-    "role": "AI Intern · Computer Vision Data",
+    "role": "AI Intern \u00b7 Computer Vision Data",
     "title": "Center of Excellence in AI (CoEAI)",
     "subtitle": "Medical Foot Computer Vision Diagnostic Pipeline",
     "desc": "AI Intern at CoEAI (Islamabad). Annotated and quality-checked a four-class medical foot-image dataset (5000+ images, Roboflow) for a diabetes computer-vision project, establishing annotation standards that kept labels consistent across training cycles.",
@@ -306,7 +306,7 @@
       },
       {
         "title": "Duration",
-        "value": "Sep 2024 – Dec 2024"
+        "value": "Sep 2024 \u2013 Dec 2024"
       }
     ],
     "actions": [
@@ -320,7 +320,7 @@
   {
     "id": "hat-technologies",
     "category": "agency",
-    "year": "2024–Pres.",
+    "year": "2024\u2013Pres.",
     "role": "Founder & Lead Architect",
     "title": "HAT Technologies",
     "subtitle": "Whitelabel AI Agency OS & Automation Suite",
@@ -365,7 +365,7 @@
     "id": "google-credly",
     "category": "credential",
     "year": "2024",
-    "role": "Google · Coursera · GDSC",
+    "role": "Google \u00b7 Coursera \u00b7 GDSC",
     "title": "Google AI Essentials",
     "subtitle": "Verified Digital Credential & Foundation Models",
     "desc": "Completed Google AI Essentials with an official digital badge verified on Credly. Certified in generative AI foundation models, prompt engineering pipelines, workplace AI productivity tools, and responsible AI system deployment.",
@@ -398,7 +398,7 @@
     ],
     "actions": [
       {
-        "label": "View on Credly ↗",
+        "label": "View on Credly \u2197",
         "url": "https://www.credly.com/users/talha-rehman.aa1b925e/badges/credly",
         "primary": true
       }
@@ -407,13 +407,13 @@
   {
     "id": "bahria-journey",
     "category": "credential",
-    "year": "2023–2027",
+    "year": "2023\u20132027",
     "role": "Final-Year BS Artificial Intelligence",
     "title": "Bahria University Islamabad",
     "subtitle": "BS Artificial Intelligence (Final-Year Candidate)",
     "desc": "Final-year BS Artificial Intelligence at Bahria University Islamabad (E-8 Campus), Department of Computer Science, expected to graduate in May 2027. Coursework includes Design and Analysis of Algorithms, Machine Learning, Database Management Systems, Operating Systems, Deep Learning, Reinforcement Learning and Robotics. Final-year project: AutismLens, a multimodal RAG system with a FastAPI backend.",
     "tags": [
-      "BS AI (2023–2027)",
+      "BS AI (2023\u20132027)",
       "Reinforcement Learning",
       "Robotics (Grade A)",
       "Deep Learning"
@@ -428,7 +428,7 @@
       },
       {
         "title": "Timeline",
-        "value": "Sep 2023 – Expected May 2027"
+        "value": "Sep 2023 \u2013 Expected May 2027"
       },
       {
         "title": "Location",
@@ -450,8 +450,8 @@
   {
     "id": "ai-club-leadership",
     "category": "event",
-    "year": "2025–Pres.",
-    "role": "Lead & Founder · Tech Fusion / AI Club",
+    "year": "2025\u2013Pres.",
+    "role": "Lead & Founder \u00b7 Tech Fusion / AI Club",
     "title": "AI Community Leadership",
     "subtitle": "Campus Technology Brand & Student Leadership",
     "desc": "Founded and lead the official campus technology brand and a 50+ volunteer team. Hosted 500+ students and professionals across AI/ML events, secured corporate sponsorships for consecutive editions, and delivered technical deep dives in collaboration with the Bahria Innovation Center.",
@@ -487,6 +487,146 @@
       {
         "label": "Back to Portfolio",
         "url": "index.html#community",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "proj-0",
+    "title": "AutismLens",
+    "category": "research",
+    "year": "2026",
+    "role": "Project",
+    "subtitle": "",
+    "desc": "AutismLens project cover designed for portfolio and LinkedIn.",
+    "tags": [
+      "Project"
+    ],
+    "images": [
+      "img/projects/covers/autismlens-cover-light.jpg"
+    ],
+    "facts": [
+      {
+        "title": "CATEGORY",
+        "value": "RESEARCH"
+      }
+    ],
+    "actions": [
+      {
+        "label": "VIEW IN PORTFOLIO",
+        "url": "index.html#projects",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "proj-1",
+    "title": "Brazilian Energy Forecasting",
+    "category": "research",
+    "year": "2026",
+    "role": "Project",
+    "subtitle": "",
+    "desc": "Brazilian Energy Forecasting project cover designed for portfolio and LinkedIn.",
+    "tags": [
+      "Project"
+    ],
+    "images": [
+      "img/projects/covers/brazil-energy-forecasting-cover-dark.jpg"
+    ],
+    "facts": [
+      {
+        "title": "CATEGORY",
+        "value": "RESEARCH"
+      }
+    ],
+    "actions": [
+      {
+        "label": "VIEW IN PORTFOLIO",
+        "url": "index.html#projects",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "proj-2",
+    "title": "DSPD Cryptography",
+    "category": "research",
+    "year": "2026",
+    "role": "Project",
+    "subtitle": "",
+    "desc": "DSPD Cryptography project cover designed for portfolio and LinkedIn.",
+    "tags": [
+      "Project"
+    ],
+    "images": [
+      "img/projects/covers/dspd-cover-dark.jpg"
+    ],
+    "facts": [
+      {
+        "title": "CATEGORY",
+        "value": "RESEARCH"
+      }
+    ],
+    "actions": [
+      {
+        "label": "VIEW IN PORTFOLIO",
+        "url": "index.html#projects",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "proj-3",
+    "title": "PulseGrid Data Fabric",
+    "category": "research",
+    "year": "2026",
+    "role": "Project",
+    "subtitle": "",
+    "desc": "PulseGrid Data Fabric project cover designed for portfolio and LinkedIn.",
+    "tags": [
+      "Project"
+    ],
+    "images": [
+      "img/projects/covers/pulsegrid-cover-light.jpg"
+    ],
+    "facts": [
+      {
+        "title": "CATEGORY",
+        "value": "RESEARCH"
+      }
+    ],
+    "actions": [
+      {
+        "label": "VIEW IN PORTFOLIO",
+        "url": "index.html#projects",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "proj-4",
+    "title": "EasyMatch",
+    "category": "research",
+    "year": "2026",
+    "role": "Project",
+    "subtitle": "",
+    "desc": "EasyMatch project cover designed for portfolio and LinkedIn.",
+    "tags": [
+      "Project"
+    ],
+    "images": [
+      "img/projects/covers/easymatch-cover-light.jpg"
+    ],
+    "facts": [
+      {
+        "title": "CATEGORY",
+        "value": "RESEARCH"
+      }
+    ],
+    "actions": [
+      {
+        "label": "VIEW IN PORTFOLIO",
+        "url": "index.html#projects",
         "primary": true
       }
     ]
